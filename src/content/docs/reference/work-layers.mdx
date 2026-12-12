@@ -1,0 +1,117 @@
+
+---
+title: Work Layers
+description: Standard work fields, status tracking, quantities, and operational records in MapState.
+---
+
+Work Layers extend MapState's standard geographic records with fields for tracking field operations, assignments, quantities, and completion.
+
+Unlike Reference Layers, Work Layers include operational attributes designed for inspections, maintenance, vegetation management, and construction activities.
+
+All Work Layers inherit the standard [System Fields](/reference/system-fields/).
+
+## Standard Work Fields
+
+### Work Management
+
+| Field | Type | Description |
+|---|---|---|
+| WorkStatus | Status ID | Current workflow status |
+| NeedsAttention | Boolean | Flags records requiring attention |
+| AssignedTo | User / Text | Assigned worker or crew |
+| Notes | Long Text | General work notes |
+| LocationDescription | Text | Address, landmark, or location description |
+
+### Status Audit Fields
+
+| Field | Type | Description |
+|---|---|---|
+| StatusChangedAt | DateTime | Most recent status change |
+| StatusChangedBy | User ID | User responsible for the status change |
+| CompletedAt | DateTime | Most recent completion timestamp |
+| CompletedBy | User ID | User responsible for completion |
+
+Status changes are recorded in the record's history, preserving previous statuses, timestamps, and editors.
+
+## Default Work Statuses
+
+MapState provides six default workflow stages.
+
+| Order | Status | Category | Complete |
+|---|---|---|---|
+| 1 | Pending | Pending | No |
+| 2 | Approved | Pending | No |
+| 3 | In Progress | Active | No |
+| 4 | On Hold | Paused | No |
+| 5 | Complete | Completed | Yes |
+| 6 | Closed | Closed | Yes |
+
+Status labels, colors, and display order can be customized while retaining standardized internal categories.
+
+**Needs Attention** is independent of workflow status. A record may be In Progress and simultaneously flagged for attention.
+
+Archiving is separate from status and does not represent a workflow stage.
+
+## Quantities and Measurements
+
+Work Layers support quantities derived from geographic measurements or entered manually.
+
+| Field | Type | Description |
+|---|---|---|
+| Quantity | Double | Work quantity |
+| QuantityUnit | Unit ID | Feet, acres, each, etc. |
+| QuantitySource | Enum | Manual, Length, Area, Perimeter, Count |
+| QuantityFactor | Double | Optional calculation multiplier |
+
+### Quantity Sources
+
+- **Manual:** User-entered quantity.
+- **Length:** Calculated from line geometry.
+- **Area:** Calculated from polygon geometry.
+- **Perimeter:** Calculated from polygon boundaries.
+- **Count:** Quantity based on feature count.
+
+Quantity defaults are configured at the source-layer level.
+
+Individual records may override quantities and compatible units without changing geographic measurements.
+
+## Rate References
+
+| Field | Type | Description |
+|---|---|---|
+| RateID | Reference ID | Optional reference to a rate or cost code |
+
+RateID provides a foundation for future cost calculations, rate catalogs, and invoicing capabilities.
+
+A complete billing system is not required for ordinary work tracking.
+
+## Project Progress
+
+Projects independently select which Work Layers contribute to progress reporting.
+
+Completion is determined by the record's status category, not the numerical order of the workflow stage.
+
+Project Overview can display:
+
+- Overall work completion percentage.
+- Completed and total eligible records.
+- Individual progress bars for each work layer.
+- Counts of records requiring attention.
+
+Reference Layers do not contribute to work progress unless converted to Work Layers.
+
+## Reference vs. Work Layers
+
+| Capability | Reference | Work |
+|---|---|---|
+| System fields | Yes | Yes |
+| Geometry measurements | Yes | Yes |
+| Custom attributes | Yes | Yes |
+| Work statuses | No | Yes |
+| Status history | No | Yes |
+| Quantities | No | Yes |
+| Assignments and notes | Custom | Standard |
+| Rate references | Custom | Standard |
+| Work progress reporting | No | Yes |
+
+Work Layers retain all geographic capabilities of Reference Layers while adding standardized operational tracking.

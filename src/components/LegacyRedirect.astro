@@ -1,0 +1,6 @@
+---
+import { url } from '../lib/urls';
+const { destination } = Astro.props;
+const target = url(destination);
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="robots" content="noindex,follow"/><meta http-equiv="refresh" content={`0;url=${target}`}/><title>Documentation moved</title></head><body><p>This guide moved. <a id="new-location" href={target}>Open documentation</a>.</p><script is:inline>const link=document.getElementById('new-location');if(link)location.replace(link.href+location.search+location.hash);</script></body></html>

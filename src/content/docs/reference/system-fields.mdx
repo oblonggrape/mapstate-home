@@ -1,0 +1,60 @@
+
+---
+title: System Fields
+description: Record identification, audit history, and automatic geographic measurements.
+---
+
+MapState provides standardized system fields for identifying, managing, and measuring geographic records.
+
+These fields are automatically maintained across Reference and Work layers.
+
+## Field Reference
+
+| Field | Type | Description |
+|---|---|---|
+| RecordID | UUIDv7 | Permanent global record identity |
+| ObjectID | Integer | Table-specific numeric identifier |
+| CreatedAt | DateTime | Date and time created |
+| CreatedBy | User ID | Original record creator |
+| ModifiedAt | DateTime | Last modification date |
+| ModifiedBy | User ID | Last modifying user |
+| Geometry | Spatial | Geographic feature geometry |
+| Length | Double | Calculated line length |
+| Area | Double | Calculated polygon area |
+| Perimeter | Double | Calculated polygon perimeter |
+
+## Record Identification
+
+MapState uses UUIDv7 identifiers for permanent record identity and numeric ObjectIDs for convenient table-level references.
+
+### RecordID
+
+RecordID is globally unique and remains unchanged throughout the record's lifetime.
+
+### ObjectID
+
+ObjectID provides a shorter numeric identifier unique within its source table. Numbering may contain gaps.
+
+## Creation and Modification History
+
+CreatedAt and CreatedBy preserve original creation information.
+
+ModifiedAt and ModifiedBy identify the most recent modification.
+
+## Geometry Measurements
+
+MapState is designed to calculate geographic measurements using WGS84 geodesic methods.
+
+- **Length:** Line length in meters.
+- **Area:** Polygon area in square meters.
+- **Perimeter:** Polygon boundary length in meters.
+
+Display units can include feet, miles, acres, square feet, meters, and hectares.
+
+## Offline Identification
+
+RecordID supports offline record creation.
+
+ObjectID allocation is designed to use reserved numeric ranges. If a device exhausts its allocation while offline, records can continue to be created with an ObjectID assigned later.
+
+Once finalized, an ObjectID remains unchanged.

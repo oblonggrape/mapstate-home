@@ -1,0 +1,22 @@
+---
+interface Props { name: string; size?: number; }
+const { name, size = 24 } = Astro.props;
+const paths: Record<string, string> = {
+  leaf: 'M20 3c-7-2-15 2-15 9a7 7 0 0 0 7 7c7 0 9-9 8-16Z M3 22 15 10',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5 19 19 M5 19l1.5-1.5 M17.5 6.5 19 5',
+  moon: 'M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z',
+  monitor: 'M3 4h18v13H3V4Z M12 17v4 M8 21h8',
+  down: 'm6 9 6 6 6-6',
+  compass: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z M16 8l-2.5 5.5L8 16l2.5-5.5L16 8Z',
+  book: 'M12 5v16 M3 3h5a4 4 0 0 1 4 2 4 4 0 0 1 4-2h5v16h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3V3Z',
+  play: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z M10 8l6 4-6 4V8Z',
+  layers: 'm12 2 10 5-10 5L2 7l10-5Z M2 12l10 5 10-5 M2 17l10 5 10-5',
+  help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z M9.5 8a2.5 2.5 0 1 1 4 2c-1 .5-1.5 1-1.5 2 M12 16h.01',
+  edit: 'm16 3 5 5 M3 21l5-1L21 7a2.1 2.1 0 0 0-4-4L4 16l-1 5Z',
+  arrow: 'M4 12h16 M14 6l6 6-6 6',
+  check: 'm5 12 4 4L19 6',
+  pin: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  cloud: 'M7 18a5 5 0 1 1 .5-10A7 7 0 0 1 21 11a4 4 0 0 1-1 7 M12 12v10 m-3-3 3 3 3-3',
+};
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={paths[name] || paths.book} /></svg>

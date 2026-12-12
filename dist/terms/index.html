@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terms of Use | WorkState</title><meta name="description" content="Terms of use for WorkState, with release and developer details awaiting verification."><meta property="og:title" content="Terms of Use | WorkState"><meta property="og:description" content="Terms of use for WorkState, with release and developer details awaiting verification."><meta property="og:type" content="website"><meta name="robots" content="noindex,follow"><link rel="icon" href="/images/app-icon.png"><!-- Apply the saved appearance in the head, before the content paints. --><script>// Used by the early head script and both desktop/mobile appearance pickers.
+(() => {
+  if (window.WorkStateTheme) {
+    window.WorkStateTheme.restore();
+    return;
+  }
+  const storageKey = 'workstate-theme';
+  const valid = new Set(['auto', 'light', 'dark', 'earth']);
+  const parse = (value) => valid.has(value) ? value : 'auto';
+  const system = window.matchMedia('(prefers-color-scheme: light)');
+  const read = () => {
+    try {
+      // Migrate a visitor's existing Starlight preference on first use.
+      return parse(localStorage.getItem(storageKey) ?? localStorage.getItem('starlight-theme'));
+    } catch { return 'auto'; }
+  };
+  let preference = read();
+  function sync() {
+    document.querySelectorAll('workstate-theme-select').forEach((picker) => {
+      picker.dataset.choice = preference;
+      const select = picker.querySelector('select');
+      if (select) select.value = preference;
+    });
+  }
+  function apply(value, persist = false) {
+    preference = parse(value);
+    // Keep Starlight's code blocks and other components on a supported theme.
+    const resolved = preference === 'auto' ? (system.matches ? 'light' : 'dark') :
+      preference === 'earth' ? 'dark' : preference;
+    document.documentElement.dataset.theme = resolved;
+    document.documentElement.dataset.appearance = preference;
+    document.documentElement.style.colorScheme = resolved;
+    if (persist) {
+      try { localStorage.setItem(storageKey, preference); } catch { /* Still works for this visit. */ }
+    }
+    sync();
+  }
+  window.WorkStateTheme = { restore: () => apply(read()) };
+  window.StarlightThemeProvider = { updatePickers: sync };
+  apply(preference);
+  document.addEventListener('change', (event) => {
+    const select = event.target;
+    if (select instanceof HTMLSelectElement && select.closest('workstate-theme-select')) {
+      apply(select.value, true);
+    }
+  });
+  system.addEventListener('change', () => {
+    if (preference === 'auto') apply('auto');
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key === storageKey || event.key === null) apply(read());
+  });
+  document.addEventListener('astro:after-swap', () => apply(preference));
+})();
+</script><link rel="stylesheet" href="/_astro/ProductLayout.DdT0HU9z.css"><link rel="stylesheet" href="/_astro/ThemeProvider.ZcaMQwXN.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body class="product-site"><a class="skip-link" href="#main-content">Skip to content</a><header class="product-header"><nav class="product-nav" aria-label="Main navigation"><a class="product-brand" href="/"><img src="/images/app-icon.png" alt="" width="36" height="36"><span>WorkState</span></a><div class="product-links"><a href="/">Home</a><a href="/features/">Features</a><a href="/about/">About</a><a href="/docs/">Documentation</a><a href="/support/">Support</a></div><div class="product-actions"><workstate-theme-select data-choice="auto" class="astro-phv4pw7f"><label class="astro-phv4pw7f"><span class="sr-only astro-phv4pw7f">Select theme</span><span class="theme-symbol astro-phv4pw7f" data-symbol="auto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h18v13H3V4Z M12 17v4 M8 21h8"></path></svg></span><span class="theme-symbol astro-phv4pw7f" data-symbol="light"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5 19 19 M5 19l1.5-1.5 M17.5 6.5 19 5"></path></svg></span><span class="theme-symbol astro-phv4pw7f" data-symbol="dark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"></path></svg></span><span class="theme-symbol astro-phv4pw7f" data-symbol="earth"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 3c-7-2-15 2-15 9a7 7 0 0 0 7 7c7 0 9-9 8-16Z M3 22 15 10"></path></svg></span><select aria-label="Select theme" autocomplete="off" class="astro-phv4pw7f"><option value="auto" selected class="astro-phv4pw7f">Auto</option><option value="light" class="astro-phv4pw7f">Light</option><option value="dark" class="astro-phv4pw7f">Dark</option><option value="earth" class="astro-phv4pw7f">Earth Mode</option></select><span class="caret astro-phv4pw7f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></span></label></workstate-theme-select><script>window.StarlightThemeProvider?.updatePickers();</script><a class="button small" href="/download/">Download</a></div><details class="mobile-navigation"><summary>Menu</summary><div><a href="/">Home</a><a href="/features/">Features</a><a href="/about/">About</a><a href="/docs/">Documentation</a><a href="/support/">Support</a><a href="/download/">Download</a></div></details></nav></header><main id="main-content"><section class="page-intro compact"><p class="eyebrow">USING THE PRODUCT</p><h1>Terms of Use</h1><p>Effective date: To be confirmed before release</p></section><article class="product-section prose"><aside class="verification-note"><strong>Draft — developer verification required</strong><p>Developer identity, contact details, effective date, release behavior, and applicable terms must be verified before this page is submitted as an App Store policy. Unconfirmed details are identified below.</p></aside><h2>Provider and scope</h2><p>These draft terms describe intended use of the WorkState website and app. Provider: [Developer legal name — verification required]. Contact: [Contact email — verification required].</p><p><strong>Verify before release:</strong> identify the contracting entity, audience, applicable jurisdiction, and which terms govern the website, app, and any connected service.</p><h2>Availability and licensing</h2><p>The product is in development. Features, supported platforms, formats, and release requirements may change. The download page will identify the public release when available.</p><p><strong>Verify before release:</strong> select the applicable app license (including Apple's standard EULA or a developer-supplied agreement), permitted uses, pricing, purchases, subscriptions if any, and support commitments. No subscription or purchase terms are established by this draft.</p><h2>Your data and responsibilities</h2><p>Use only data you are authorized to process. Review imported locations, attributes, and exported results before relying on them. Protect confidential information and maintain appropriate independent copies of important source material.</p><p>Layer exports contain current values and do not necessarily preserve complete edit history or observations. Confirm backup and recovery procedures for the release you use.</p><h2>Geographic information</h2><p>Maps, source datasets, and record coordinates may be incomplete or out of date. The app does not make source data authoritative. Do not treat the demo or its fictional assets as a live utility inventory, survey, or verification of ownership.</p><h2>Third-party services</h2><p>Apple services, map backgrounds, data providers, and any enabled cloud sharing may have separate terms. Confirm service availability and permissions for your use case.</p><h2>Intellectual property</h2><p><strong>Developer verification required:</strong> state ownership and licensing of the app, branding, website materials, third-party components, and dataset attributions. These terms do not transfer rights to your imported datasets.</p><h2>Warranties, liability, and disputes</h2><p><strong>Developer verification required:</strong> finalize any warranties, limitations of liability, termination provisions, dispute process, governing law, and mandatory consumer protections with appropriate review. This draft does not establish blanket exclusions or waive statutory rights.</p><h2>Changes and contact</h2><p>Before a public release, complete this document and publish the effective date and contact channel. Any material changes to final terms should be communicated through the relevant product channels.</p><p><a href="/privacy/">Privacy Policy</a> · <a href="/support/">Support</a></p></article></main><footer class="product-footer"><div><a class="product-brand" href="/">WorkState</a><p>Less overhead. More room for your work.</p></div><nav aria-label="Footer navigation"><a href="/docs/">Documentation</a><a href="/support/">Support</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a></nav><small>© 2026 WorkState</small></footer></body></html>

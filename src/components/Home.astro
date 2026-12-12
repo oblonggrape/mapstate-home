@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../../site.config.mjs';
+const url = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/docs/${path}`;
+const sections = [
+  { number: '01', icon: 'compass', title: 'Getting started', text: 'Get your bearings and take your first project from map to field.', href: 'getting-started/overview/', note: 'Start here', color: 'green' },
+  { number: '02', icon: 'book', title: 'User guide', text: 'The everyday essentials: records, layers, imports, and exports.', href: 'user-guide/projects-and-layers/', note: 'Explore the workflow', color: 'blue' },
+  { number: '03', icon: 'play', title: 'Training', text: 'Learn by doing, with a guided demo and a fieldwork checklist.', href: 'training/first-field-visit/', note: 'Try a walkthrough', color: 'orange' },
+  { number: '04', icon: 'layers', title: 'Reference', text: 'Look up file formats, work statuses, and common terms.', href: 'reference/file-formats/', note: 'Find the details', color: 'purple' },
+  { number: '05', icon: 'help', title: 'Help & answers', text: 'Work through common questions and get unstuck.', href: 'help/faq/', note: 'Find an answer', color: 'blue' },
+  { number: '06', icon: 'edit', title: 'Make this site yours', text: 'Edit a page, add screenshots, and publish your documentation.', href: 'help/edit-this-site/', note: 'For site editors', color: 'green' },
+];
+---
+<div class="docs-home">
+  <section class="home-hero" aria-labelledby="_top">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="status-dot"></span> THE {site.name.toUpperCase()} FIELD GUIDE</div>
+      <h1 id="_top" tabindex="-1">Good work starts <br />with a clear <span>map.</span></h1>
+      <p class="hero-description">Your guide to getting out there. Set up a project, find your way around, and make every field visit count.</p>
+      <div class="hero-actions"><a class="button-primary" href={url('getting-started/overview/')}>Start exploring <Icon name="arrow" size={18} /></a><a class="button-text" href={url('training/first-field-visit/')}><Icon name="play" size={19} /> Take a walkthrough</a></div>
+      <p class="hero-caption">iPhone, iPad & Mac <span>·</span> One shared workflow</p>
+    </div>
+    <div class="journey-card" aria-label="The fieldwork workflow at a glance">
+      <div class="journey-top"><span><span class="status-dot"></span> A FIELDWORK WORKFLOW</span><Icon name="compass" size={21} /></div>
+      <div class="map-art" aria-hidden="true">
+        <svg viewBox="0 0 360 150" fill="none"><defs><pattern id="map-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" stroke="currentColor" opacity=".09" /></pattern></defs><rect width="360" height="150" fill="url(#map-grid)"/><path d="M-20 110C60 150 90 10 150 40s60 110 110 50S330 0 390 35" stroke="#a9cbd0" stroke-width="22" opacity=".4"/><path d="M-10 50 370 130 M85-10l35 180 M260-10l-30 170" stroke="var(--map-road)" stroke-width="13"/><path d="M93 110 165 100 211 65 270 50" stroke="#287e6b" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="93" cy="110" r="7" fill="#287e6b" stroke="var(--map-road)" stroke-width="4"/><g transform="translate(253 15)"><path d="M17 0A17 17 0 0 0 0 17c0 13 17 29 17 29s17-16 17-29A17 17 0 0 0 17 0Z" fill="#287e6b"/><circle cx="17" cy="17" r="6" fill="white"/></g><rect x="14" y="13" width="106" height="25" rx="5" fill="var(--map-road)"/><text x="24" y="30" fill="var(--sl-color-text)" font-size="10" font-family="system-ui">Plan. Visit. Record.</text></svg>
+      </div>
+      <ol class="journey-steps">
+        <li><span class="step-icon"><Icon name="layers" size={18} /></span><div><strong>Bring your project together</strong><span>Organize your layers and records.</span></div><span class="step-number">01</span></li>
+        <li><span class="step-icon"><Icon name="pin" size={18} /></span><div><strong>Head into the field</strong><span>Find a record. Capture an update.</span></div><span class="step-number">02</span></li>
+        <li><span class="step-icon"><Icon name="check" size={18} /></span><div><strong>Keep the work moving</strong><span>Review progress and export results.</span></div><span class="step-number">03</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="browse-section" aria-labelledby="browse-heading">
+    <div class="section-heading"><div><p class="eyebrow">A PLACE FOR EVERY ANSWER</p><h2 id="browse-heading">Where would you like to begin?</h2></div><span class="section-note">Learn at your own pace</span></div>
+    <div class="guide-grid">{sections.map((section) => <a class="guide-card" href={url(section.href)}><div class="card-top"><span class={`card-icon ${section.color}`}><Icon name={section.icon} /></span><span class="card-number">{section.number}</span></div><h3>{section.title}</h3><p>{section.text}</p><span class="card-link">{section.note}<Icon name="arrow" size={17}/></span></a>)}</div>
+  </section>
+  <aside class="quick-tip"><span class="tip-icon"><Icon name="compass" size={22} /></span><div><strong>A good first stop? The demo project.</strong><p>Follow a sample record from the map to a field update, one step at a time.</p></div><a href={url('training/first-field-visit/')}>Open the walkthrough <Icon name="arrow" size={17} /></a></aside>
+</div>

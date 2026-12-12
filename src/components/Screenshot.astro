@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string; src?: string; alt?: string; }
+const { title, src, alt = title } = Astro.props;
+const imageUrl = src ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${src.replace(/^\//, '')}` : undefined;
+---
+<figure class="walkthrough-screenshot">
+  {imageUrl ? <img src={imageUrl} alt={alt} loading="lazy" /> : <div class="screenshot-placeholder"><Icon name="pin" size={30}/><strong>{title}</strong><span>Screenshot space · replace with your app image</span></div>}
+  <figcaption>{title}</figcaption>
+</figure>
+<style>
+  figure { margin: 1.5rem 0; } img { display:block; max-width:100%; max-height:38rem; margin-inline:auto; border:1px solid var(--sl-color-gray-5); border-radius:.7rem; }
+  .screenshot-placeholder { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.65rem; min-height:12rem; padding:1.5rem; border:1px dashed var(--sl-color-gray-4); border-radius:.7rem; background:var(--sl-color-bg-sidebar); text-align:center; color:var(--sl-color-gray-2); }
+  .screenshot-placeholder strong { font-size:.95rem; }.screenshot-placeholder span { font-size:.75rem; } figcaption { text-align:center; color:var(--sl-color-gray-3); font-size:.8rem; margin-top:.6rem; }
+</style>

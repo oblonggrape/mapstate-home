@@ -1,0 +1,130 @@
+
+---
+title: Projects & Work Progress
+description: Project configuration, shared data sources, work-layer inclusion, and progress reporting in MapState.
+---
+
+MapState separates geographic data storage from project configuration, allowing the same authoritative records to be used across multiple independent projects.
+
+Projects organize data for specific operations without requiring duplicate geographic records.
+
+## Databases and Projects
+
+### Databases
+
+Databases contain authoritative geographic records, layer schemas, geometry, and source-layer settings.
+
+A database can contain multiple point, line, and polygon layers.
+
+### Projects
+
+Projects are independent workspaces that reference layers from one or more databases.
+
+Each project can maintain its own:
+
+- Layer selection and organization.
+- Visibility, appearance, and symbology.
+- Filters and labels.
+- Work-layer inclusion.
+- Map presentation and project-specific settings.
+
+Changes to project configuration do not alter the underlying geographic records.
+
+However, edits to authoritative records are reflected wherever those records are referenced.
+
+## Shared Geographic Records
+
+A geographic layer may be referenced by multiple projects without copying its records.
+
+For example, a utility's pole inventory may appear in separate inspection, maintenance, and vegetation management projects.
+
+Each project can display or filter the same records differently while retaining a shared authoritative data source.
+
+### Source and Project Responsibilities
+
+| Component | Responsibility |
+|---|---|
+| Database | Geographic records and source-layer definitions |
+| Source Layer | Schema, geometry, work capability, and default settings |
+| Project | Organization, filters, appearance, and work inclusion |
+| Project Overview | Aggregated statistics and progress |
+
+## Work-Layer Inclusion
+
+Projects independently determine which Work Layers contribute to their progress calculations.
+
+Reference Layers are excluded from work progress.
+
+A source layer must support Work functionality before a project can include it in operational progress tracking.
+
+Enabling a Work Layer in one project does not automatically enable it in other projects.
+
+## Project Overview
+
+Project Overview provides a summary of the geographic and operational information associated with a project.
+
+It can include:
+
+- Geographic map preview.
+- Number of associated layers.
+- Total record count.
+- Records requiring attention.
+- Overall work completion.
+- Individual work-layer progress.
+
+## Completion Calculation
+
+Completion is based on eligible work records whose statuses belong to the Completed or Closed categories.
+
+The percentage is calculated as:
+
+**Completion (%) = Completed eligible records / Total eligible work records × 100**
+
+For example, if a project includes 2,000 eligible work records and 1,280 are complete, its overall completion is 64%.
+
+### Individual Layer Progress
+
+Each enabled Work Layer contributes its own completion summary.
+
+| Work Layer | Completed | Total | Progress |
+|---|---:|---:|---:|
+| Pole Inspections | 850 | 1,000 | 85% |
+| Vegetation Management | 350 | 600 | 58.3% |
+| Service Repairs | 80 | 400 | 20% |
+| **Overall** | **1,280** | **2,000** | **64%** |
+
+Overall progress is calculated from eligible records, not by averaging the individual layer percentages.
+
+## Filtering and Record Eligibility
+
+Project filters determine which records are available within a project's operational scope, according to its progress configuration.
+
+MapState should count each eligible authoritative record only once, even when the same source layer is referenced multiple times within a project.
+
+Archived records are excluded from active progress calculations by default.
+
+If no eligible work records exist, Project Overview displays an empty state rather than a misleading 0% completion.
+
+## Status and Attention Flags
+
+Work status and attention flags are tracked independently.
+
+A record may be Pending, In Progress, On Hold, Complete, or Closed while also being flagged as needing attention.
+
+Attention counts do not automatically change completion percentages.
+
+## Project Independence
+
+Projects are configuration containers rather than separate copies of databases.
+
+This architecture supports different teams, workflows, and geographic areas using the same authoritative datasets.
+
+A change to a project's display settings does not modify the database's default appearance or other projects' settings.
+
+Changes to shared record attributes remain visible to other projects referencing those records.
+
+## Related Documentation
+
+- [System Fields](/reference/system-fields/)
+- [Work Layers](/reference/work-layers/)
+- [Projects and Layers User Guide](/user-guide/projects-and-layers/)

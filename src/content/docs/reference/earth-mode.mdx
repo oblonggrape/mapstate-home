@@ -1,0 +1,45 @@
+---
+title: Earth Mode
+description: The six-color Earth Mode palette and how to use it on the MapState website.
+sidebar:
+  order: 3
+---
+
+import EarthPalette from '../../../components/EarthPalette.astro';
+
+Earth Mode brings the app's six natural colors to this website. It changes the interface's appearance while keeping the same guides and navigation.
+
+## Turn on Earth Mode
+
+On a wider screen, use the **theme selector at the top right** and choose **Earth Mode**. On a phone or narrow window, open **Menu** and find the theme selector at the bottom.
+
+Your browser remembers the choice for your next visit when local storage is available. You can switch back to **Light**, **Dark**, or **Auto** at any time. Auto follows your device's appearance.
+
+## The palette
+
+These are the exact six colors used by the app's Earth Mode:
+
+<EarthPalette />
+
+## How the website uses them
+
+| Color | Website use |
+| --- | --- |
+| Water | Page canvas and top header. |
+| Soil | Sidebar, supporting panels, tables, and code examples. |
+| Vegetation | Home-page guide cards and map illustration. |
+| Wildflowers | Selected navigation, tips, and icon backgrounds. |
+| Sunlight | Primary actions, selected navigation edge, and search highlights. |
+| Flowers | Danger callouts and error surfaces. |
+
+Text is white on blue, brown, purple, and red. Green and yellow surfaces use black text to keep smaller website text readable. Links keep visible underlines, and keyboard focus has a distinct outline.
+
+## Screenshots and project data
+
+App screenshots keep their original colors. The website's theme does not change your app settings, project records, map layers, or data.
+
+## For site editors
+
+The shared palette and appearance rules live in `src/styles/earth.css`. The appearance selector is `src/components/ThemeSelect.astro`, with preference handling in `src/scripts/theme.js`.
+
+To add another component, use the existing palette variables and check its text, links, selected state, and keyboard focus in each appearance.

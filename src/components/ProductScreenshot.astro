@@ -1,0 +1,6 @@
+---
+import { url } from '../lib/urls';
+interface Props { title: string; src?: string | null; alt?: string; }
+const { title, src, alt = title } = Astro.props;
+---
+<figure class="product-screenshot"><div class="window-chrome" aria-hidden="true"><i></i><i></i><i></i><span>{title}</span></div>{src ? <img src={url(src)} alt={alt} loading="lazy"/> : <div class="screenshot-slot"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M7 12l4-5 6 7"/></svg><strong>{title}</strong><span>macOS screenshot coming soon</span></div>}<figcaption>{src ? title : 'Screenshot placeholder · final macOS image to be supplied'}</figcaption></figure>

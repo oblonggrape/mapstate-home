@@ -1,0 +1,19 @@
+---
+const colors = [
+  ['Soil', '#795548', '#ffffff'],
+  ['Vegetation', '#388E3C', '#000000'],
+  ['Water', '#1976D2', '#ffffff'],
+  ['Flowers', '#C62828', '#ffffff'],
+  ['Sunlight', '#FBC02D', '#000000'],
+  ['Wildflowers', '#7B1FA2', '#ffffff'],
+];
+---
+<div class="earth-palette not-content" role="list" aria-label="Earth Mode color palette">
+  {colors.map(([name, hex, ink]) => <div role="listitem" class="swatch" style={`background:${hex};color:${ink}`}><strong>{name}</strong><span>{hex}</span></div>)}
+</div>
+<style>
+  .earth-palette { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin:1.5rem 0; }
+  .swatch { display:flex; flex-direction:column; justify-content:end; gap:.4rem; min-height:8rem; padding:1rem; border-radius:.6rem; border:1px solid currentColor; }
+  strong { font-size:.95rem; } span { font-family:var(--sl-font-system-mono); font-size:.8rem; }
+  @media(max-width:500px) { .earth-palette { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>

@@ -1,0 +1,5 @@
+---
+import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
+const isHome = ['', 'index', 'docs'].includes(Astro.locals.starlightRoute.entry.id);
+---
+{!isHome && <DefaultPageTitle />}

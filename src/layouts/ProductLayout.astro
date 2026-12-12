@@ -1,0 +1,13 @@
+---
+import { site } from '../../site.config.mjs';
+import ProductNav from '../components/ProductNav.astro';
+import ProductFooter from '../components/ProductFooter.astro';
+import ThemeProvider from '../components/ThemeProvider.astro';
+import '../styles/product.css';
+import '../styles/earth.css';
+import { url } from '../lib/urls';
+interface Props { title: string; description: string; noindex?: boolean; }
+const { title, description, noindex = false } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{title} | {site.name}</title><meta name="description" content={description}/><meta property="og:title" content={`${title} | ${site.name}`}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/>{canonical && <><link rel="canonical" href={canonical}/><meta property="og:url" content={canonical}/></>}{noindex && <meta name="robots" content="noindex,follow"/>}<link rel="icon" href={url('images/app-icon.png')}/><ThemeProvider/></head><body class="product-site"><a class="skip-link" href="#main-content">Skip to content</a><ProductNav/><main id="main-content"><slot/></main><ProductFooter/></body></html>

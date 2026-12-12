@@ -1,0 +1,96 @@
+---
+title: Make this site yours
+description: A practical editing walkthrough for text, branding, screenshots, icons, and new pages.
+sidebar:
+  order: 2
+---
+
+Most updates only need a Markdown file. You do not need to change the page layout to update a guide.
+
+## 1. Open the website folder
+
+Open `MapState-website` in your editor. Public pages live in `src/content/docs/`. Pick a page, change a sentence, and save it. The local preview refreshes automatically while the development server is running.
+
+Use the setup commands in the root `START-HERE.md` if you have not started the preview yet.
+
+## 2. Change the site name
+
+Open `site.config.mjs` to change the site name, description, and footer tagline. The home page and navigation use these values. Update the home page's metadata in `src/content/docs/index.mdx` too.
+
+To change colors, open `src/styles/custom.css`. The variables at the top control the light and dark palettes.
+
+## 3. Edit a guide
+
+Each `.md` page starts with a small metadata block:
+
+```yaml
+---
+title: Your page title
+description: A short description for search results.
+sidebar:
+  order: 3
+---
+```
+
+Write below that block. Use `##` for a heading, a blank line between paragraphs, and `1.` or `-` for steps and lists. Lower `order` numbers appear first within a section.
+
+## 4. Add a page
+
+Create a file such as `src/content/docs/user-guide/sharing.md`, add the metadata block, and write your guide. It automatically appears in the User guide sidebar. New pages enter search when you build the site.
+
+Files ending in `.mdx` can also include components. The home page and screenshot walkthrough are examples.
+
+## 5. Add walkthrough screenshots
+
+Save an image to `public/images/screenshots/`, for example `project-map.png`.
+
+Open `src/content/docs/training/first-field-visit.mdx` and change a placeholder to:
+
+```mdx
+<Screenshot
+  title="The demo project and its map"
+  src="images/screenshots/demo1.png
+  alt="The demo project's map showing hydrant records and reference parcels"
+/>
+```
+
+The reusable component handles the hosting path and image sizing. Use a descriptive `alt` value, and crop away personal or client information before adding the image.
+
+## 6. Change icons
+
+The site already includes the app icon, six section icons, and workflow icons.
+
+- **App icon:** replace `src/assets/app-icon.png` and `public/images/app-icon.png`.
+- **Home cards:** open `src/components/Home.astro` and change a card's `icon` value.
+- **Available section icons:** `compass`, `book`, `play`, `layers`, `help`, `edit`, `pin`, `cloud`, `check`, `arrow`.
+- **Icon drawings:** live in `src/components/Icon.astro` as local SVG paths.
+
+No external icon account or service is required.
+
+## 7. Keep page links portable
+
+For Markdown links, use relative URLs with trailing slashes. From a page such as `user-guide/sharing/`, a link to the FAQ is:
+
+```md
+[Common questions](../../help/faq/)
+```
+
+Home page links and screenshot components automatically include the hosting base path. This allows the same content to work at a domain root or a GitHub repository URL.
+
+## 8. Preview and publish
+
+```sh
+pnpm build
+pnpm check:site
+pnpm preview
+```
+
+Search works in the built preview. The development server may show a search notice until a build has been generated.
+
+When you are ready, follow the root `PUBLISHING.md` guide. After the first GitHub Pages setup, pushing to `main` rebuilds and publishes the site.
+
+## Where internal notes go
+
+Keep architecture, data model, CloudKit, permissions, and design-decision notes under the root `internal/` folder. That folder is outside the website content and is ignored by Git, except for empty folder markers. Keep any team-shared internal material in a separate private repository.
+
+Anything under `src/content/docs/` or `public/` is intended for the public website.

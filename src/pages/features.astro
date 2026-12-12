@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/ProductLayout.astro';
+import Shot from '../components/ProductScreenshot.astro';
+import { product } from '../../product.config.mjs';
+import { url } from '../lib/urls';
+const features=[
+{key:'database',title:'A geographic database, close to your work.',text:'The prototype stores project data locally in a versioned Core Data database. Records, field definitions, and typed values form the foundation for working with geographic information.',detail:'Local records can be used offline. Online map backgrounds and shared updates can require connectivity.'},
+{key:'catalog',title:'Bring order to layers and source data.',text:'Organize work layers and reference layers in a project. Keep supporting geographic context alongside the records that contribute to task progress.',detail:'Catalog and source-data workflows continue to evolve during development.'},
+{key:'projects',title:'A workspace shaped around your project.',text:'Use the native Mac workspace to move between maps, tables, and record details. Adjust column visibility, order, width, and table density for the task in front of you.',detail:'Personal table layout preferences are device-local.'},
+{key:'map',title:'See the geography behind the records.',text:'Explore visible layers with Map, Satellite, or Hybrid backgrounds. Fit a layer, find a record, and adjust layer visibility and appearance.',detail:'Map backgrounds use MapKit. A fully offline basemap is not promised.'},
+{key:'editing',title:'Find the right record. Make a useful update.',text:'Search, sort, and filter records, edit supported fields, and inspect field history. Map and table views use the same project records.',detail:'Supported editing controls depend on the field type and current app build.'},
+{key:'exchange',title:'A practical way in. A useful way out.',text:'Import GeoJSON, CSV, and Excel data, then export current layer values in those formats. Review mapping, validation, and export scope for your dataset.',detail:'Flattened layer exports are not a complete backup of history and observations.'},
+];
+---
+<Layout title="Features" description="Explore local geographic data, layers, project workspaces, maps, record editing, and data exchange in the macOS prototype."><section class="page-intro"><p class="eyebrow">THE ESSENTIALS, CONNECTED</p><h1>Room for your data.<br/>Space to focus.</h1><p>Focused geographic workflows in a native Mac environment. These descriptions reflect prototype capabilities; final release details may change.</p></section>{features.map((f,i)=><section class="product-section feature-row"><div><p class="eyebrow">0{i+1} / {f.key.toUpperCase()}</p><h2>{f.title}</h2><p>{f.text}</p><p class="detail-note">{f.detail}</p></div><Shot title={f.title} src={product.screenshots[f.key as keyof typeof product.screenshots]}/></section>)}<section class="product-section closing-panel"><h2>Go a little deeper.</h2><a class="button" href={url('docs/')}>Read the documentation →</a></section></Layout>

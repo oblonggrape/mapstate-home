@@ -1,0 +1,158 @@
+
+---
+title: Offline Storage & Synchronization
+description: Local-first geographic storage, CloudKit synchronization, and data consistency in MapState.
+---
+
+MapState is designed around a local-first architecture, allowing geographic data to be stored and edited directly on Apple devices.
+
+Unlike traditional GIS deployments that rely on continuously accessible application servers, MapState separates local data operations from synchronization.
+
+This approach supports field operations in areas with limited or unreliable connectivity.
+
+## Local-First Architecture
+
+MapState uses Apple's Core Data framework for local persistence.
+
+Geographic records, attributes, and associated metadata are stored locally, allowing users to access supported datasets without a continuous internet connection.
+
+Local operations include:
+
+- Viewing previously stored geographic records.
+- Creating and editing records.
+- Managing attribute values.
+- Working with locally available map data.
+- Recording changes for later synchronization.
+
+CloudKit provides synchronization capabilities when connectivity and account configuration permit.
+
+## Geographic Data and Project Configuration
+
+MapState separates authoritative geographic data from project-specific configuration.
+
+| Component | Responsibility |
+|---|---|
+| Geographic Database | Authoritative records, geometry, and attributes |
+| Source Layer | Schema, default settings, and layer capabilities |
+| Project | Layer references, filters, appearance, and organization |
+| Configuration Store | Persistent project and application configuration |
+| CloudKit | Supported synchronization between devices |
+
+A geographic record may be referenced by multiple projects without being duplicated.
+
+## Offline Record Creation
+
+Each new geographic record uses a permanent RecordID.
+
+MapState's planned identifier design uses UUIDv7 to support locally generated identities without requiring an internet connection.
+
+Numeric ObjectIDs provide table-local references.
+
+The proposed ObjectID allocation strategy uses nonoverlapping numeric ranges reserved while devices are online.
+
+If an offline device exhausts its reserved numbers, records can continue to be created using RecordID, with ObjectID assigned later.
+
+ObjectID allocation requires additional coordination beyond ordinary CloudKit record synchronization.
+
+See [System Fields](/reference/system-fields/) for identifier details.
+
+## Synchronization
+
+MapState's synchronization architecture is designed to exchange supported data changes between authorized Apple devices.
+
+Synchronization occurs independently of ordinary local editing.
+
+This allows users to continue working while disconnected, with pending changes synchronized when connectivity returns.
+
+Actual synchronization availability depends on CloudKit configuration, account permissions, network conditions, and application deployment.
+
+## Change Tracking and Revision History
+
+MapState maintains record modification information to support auditing and synchronization.
+
+Standard metadata identifies when records were created or modified and which user performed the operation.
+
+Work records can additionally track:
+
+- Status changes.
+- Previous and new workflow statuses.
+- Status-change timestamps.
+- Responsible editors.
+- Completion and reopening events.
+
+Status history is separate from the current status value, allowing previous transitions to remain available.
+
+## Conflict Resolution
+
+Conflicts may occur when multiple devices modify the same record independently.
+
+For example, two field workers may edit the same geographic record while offline.
+
+MapState's architecture must reconcile these changes without creating duplicate authoritative records.
+
+Conflict handling depends on the type of data and the applicable synchronization rules.
+
+Attribute changes, geometry changes, project configuration changes, and status history may require different reconciliation strategies.
+
+A successful synchronization does not necessarily mean two concurrent edits were automatically merged without loss.
+
+## Shared Projects and Source Data
+
+Projects reference authoritative geographic layers rather than maintaining separate copies.
+
+This separation allows different projects to use the same records with different filters, labels, symbology, and organization.
+
+Changes to authoritative geographic records can therefore appear in multiple projects after the relevant data is available locally.
+
+Project-specific configuration remains independent.
+
+Sharing data between users requires the appropriate CloudKit sharing capabilities and permissions.
+
+## Offline Maps
+
+Offline geographic records and offline basemap imagery are separate capabilities.
+
+Locally stored vector features may remain available even when online basemap services cannot be reached.
+
+Offline imagery requires previously downloaded or packaged map resources.
+
+MapState's offline mapping design can use locally available map tiles where supported.
+
+Users should not assume that every Apple Maps basemap is automatically available offline within MapState.
+
+## Data Integrity
+
+MapState's data architecture is intended to preserve:
+
+- Stable record identities.
+- Authoritative source relationships.
+- Local edits made without connectivity.
+- Historical modification information.
+- Independent project configurations.
+- Consistent geographic and attribute data.
+
+Database migrations and synchronization changes should be validated before deployment to avoid unintended data loss.
+
+## CloudKit and Traditional GIS Servers
+
+MapState's approach differs from a conventional server-hosted GIS environment.
+
+| Capability | MapState Architecture | Traditional GIS Server |
+|---|---|---|
+| Primary editing model | Local-first | Often server-connected |
+| Local persistence | Core Data | Client-dependent |
+| Synchronization | CloudKit-based | GIS service synchronization |
+| Server administration | No dedicated GIS server required for the local-first design | Often requires server or hosted service management |
+| Project configuration | Independent local/project configuration | Typically web map or application configuration |
+| Offline support | Designed into local storage | Depends on client and deployment |
+
+These architectural differences do not imply complete feature equivalence with enterprise GIS server products.
+
+MapState is designed for lightweight geographic data management and field operations rather than replacing every enterprise GIS capability.
+
+## Related Documentation
+
+- [System Fields](/reference/system-fields/)
+- [Data Management](/reference/data-management/)
+- [Projects & Work Progress](/reference/projects-and-work-progress/)
+- [Work Layers](/reference/work-layers/)

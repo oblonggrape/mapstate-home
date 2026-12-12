@@ -1,0 +1,175 @@
+
+---
+title: Data Management & Custom Fields
+description: Database organization, layer schemas, custom attributes, and geographic data management in MapState.
+---
+
+MapState provides a database-oriented environment for creating, organizing, and managing geographic data directly on Apple devices.
+
+Users can create databases, define geographic layers, customize attribute schemas, and import or export data without requiring a separate GIS server.
+
+## Database Organization
+
+A database is a container for geographic layers and their associated records.
+
+Each database can contain multiple layers with independent schemas, geometry types, and configuration settings.
+
+Databases serve as authoritative data sources that can be referenced by multiple projects.
+
+### Database Management
+
+MapState supports database administration through Catalog, including:
+
+- Creating new databases.
+- Renaming existing databases.
+- Deleting databases with appropriate confirmation.
+- Creating and organizing geographic layers.
+- Viewing layer schemas and records.
+- Managing source-layer configuration.
+
+Deleting a database is distinct from removing its layers from a project. Removing a project reference does not delete the authoritative source data.
+
+## Geographic Layer Types
+
+MapState supports three primary geographic geometry types.
+
+| Geometry | Description | Examples |
+|---|---|---|
+| Point | Individual geographic locations | Poles, hydrants, inspections |
+| Line | Connected geographic paths | Roads, conductors, pipelines |
+| Polygon | Enclosed geographic areas | Parcels, treatment areas, boundaries |
+
+Each geographic layer maintains its own attribute schema.
+
+## Reference and Work Layers
+
+MapState distinguishes between two operational layer capabilities.
+
+### Reference Layers
+
+Reference Layers contain geographic features, standard system fields, and optional custom attributes.
+
+They are suitable for asset inventories, boundaries, infrastructure, and other geographic datasets that do not require standardized work tracking.
+
+### Work Layers
+
+Work Layers extend the standard geographic schema with operational fields such as status, quantity, assignments, notes, and completion history.
+
+A Reference Layer can be converted to a Work Layer without duplicating its geographic records.
+
+For additional details, see [Work Layers](/reference/work-layers/).
+
+## Attribute Schemas
+
+Each layer defines the fields available on its records.
+
+MapState distinguishes three field categories:
+
+| Category | Description |
+|---|---|
+| System Fields | Automatically maintained identity, audit, and geometry fields |
+| Standard Work Fields | Operational fields available on Work Layers |
+| Custom Fields | User-defined attributes specific to a layer |
+
+System fields are protected from direct modification.
+
+Custom fields allow users to adapt databases to specific industries and workflows.
+
+## Custom Field Types
+
+Custom fields can represent different kinds of information.
+
+| Field Type | Example |
+|---|---|
+| Text | Asset name, location description |
+| Integer | Pole number, inspection count |
+| Decimal | Height, capacity, estimated cost |
+| Boolean | Inspected, accessible |
+| Date | Installation date |
+| DateTime | Inspection timestamp |
+| Selection | Condition, material, priority |
+
+Available field types and validation options depend on the current MapState implementation.
+
+### Field Definitions
+
+Each custom field may have configuration properties such as:
+
+- Field name and display label.
+- Data type.
+- Default value.
+- Required or optional entry.
+- Selection options, where supported.
+- Display and editing behavior.
+
+Field configuration belongs to the authoritative source layer.
+
+## Schema Editing
+
+Catalog provides an interface for reviewing and managing layer schemas.
+
+Schema changes should preserve existing record values whenever possible.
+
+Operations such as changing field types or deleting fields may require validation to prevent data loss.
+
+Projects referencing the same source layer use its authoritative schema.
+
+Project-specific display settings do not create independent copies of those fields.
+
+## Importing Data
+
+MapState supports geographic and tabular data import workflows.
+
+### GeoJSON
+
+GeoJSON provides a standard format for exchanging geographic features and their attributes.
+
+Imported features may include point, line, and polygon geometry.
+
+### CSV and Excel
+
+CSV and Excel files provide tabular data that can be imported into MapState.
+
+Geographic placement depends on the available coordinate information and supported import options.
+
+Imported fields should be mapped to compatible MapState field types.
+
+## Exporting Data
+
+MapState supports exporting geographic records and attributes for use in external applications.
+
+GeoJSON is the primary geographic exchange format.
+
+Supported export behavior may vary depending on layer geometry, attribute types, and selected records.
+
+When exporting, MapState should preserve authoritative record identifiers where supported by the destination format.
+
+## Data Ownership and Project References
+
+Databases own geographic records.
+
+Projects reference those records without creating independent copies.
+
+This allows multiple projects to organize and display the same data differently.
+
+For example, a single pole inventory database can support inspection, maintenance, and vegetation management projects.
+
+Edits to shared records update the authoritative source rather than creating conflicting project copies.
+
+## Offline Data Management
+
+MapState is designed around local data availability and offline geographic editing.
+
+Record creation and modification can occur without a continuous network connection.
+
+Synchronization with CloudKit is handled separately from local editing operations.
+
+Record identity, modification tracking, and conflict handling must remain consistent when changes synchronize between devices.
+
+## Related Documentation
+
+- [System Fields](/reference/system-fields/)
+- [Work Layers](/reference/work-layers/)
+- [Projects & Work Progress](/reference/projects-and-work-progress/)
+- [File Formats](/reference/file-formats/)
+- [Import and Export User Guide](/user-guide/import-and-export/)

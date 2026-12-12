@@ -1,0 +1,149 @@
+
+---
+title: Architecture Overview
+description: How MapState organizes geographic data, layers, and projects.
+---
+
+MapState is an Apple-native mapping and data management application for macOS, iPadOS, and iOS.
+
+It combines geographic databases, customizable layers, and independent projects in a local-first environment.
+
+Users can organize geographic information, manage tasks, and track progress without maintaining a traditional GIS server.
+
+## How MapState Works
+
+MapState separates geographic data from the projects that use it.
+
+> **Diagram Placeholder — MapState Architecture**
+>
+> Add `architecture-overview.png` here.
+>
+> Show databases containing geographic layers and records, with independent projects referencing those layers.
+
+Databases store authoritative geographic records. Projects reference those records while maintaining independent settings.
+
+This allows the same geographic information to be used across multiple projects without duplicating data.
+
+## Databases and Layers
+
+Databases organize geographic information into layers containing point, line, or polygon features.
+
+MapState supports two general layer capabilities:
+
+| Layer Type | Purpose | Examples |
+|---|---|---|
+| **Reference** | Store and manage geographic information | Parcels, properties, trails, assets, boundaries |
+| **Task** | Track activities and progress | Inspections, visits, checklists, maintenance, surveys |
+
+Both types support custom attributes and standard system fields.
+
+Task layers additionally provide statuses, quantities, assignments, notes, and completion history.
+
+### Catalog
+
+Catalog provides a central interface for managing databases, layers, geographic records, and attribute schemas.
+
+> **Screenshot Placeholder — Catalog**
+>
+> Add `catalog-overview.png` here.
+>
+> Show the Catalog interface with databases, layers, and records visible.
+
+Catalog supports database creation, layer administration, custom schemas, import/export, and source-level configuration.
+
+## Independent Projects
+
+Projects organize layers from one or more databases without copying their geographic records.
+
+Each project can maintain independent:
+
+- Layer organization and visibility.
+- Filters, labels, and symbology.
+- Map appearance and configuration.
+- Task participation and progress.
+
+### Shared Geographic Data
+
+> **Diagram Placeholder — Shared Data**
+>
+> Add `shared-data.png` here.
+>
+> Show one authoritative parcel layer referenced by two separate projects.
+
+For example, the same parcel database could support a property inventory project and a parcel review checklist.
+
+Both projects maintain independent settings while referencing the same records.
+
+Changes to authoritative data are reflected wherever those records are used.
+
+## Geographic Records
+
+Each geographic record contains geometry, attributes, and standard system fields.
+
+MapState's system-field design includes:
+
+- Permanent record identifiers.
+- Table-specific numeric identifiers.
+- Creation and modification metadata.
+- Calculated geometry measurements.
+
+See [System Fields](/reference/system-fields/).
+
+## Local Storage and Synchronization
+
+MapState uses Apple's Core Data framework for local data storage and is designed for offline operation.
+
+CloudKit provides the synchronization architecture for supported data and configuration across authorized Apple devices.
+
+See [Offline Storage & Synchronization](/reference/offline-and-sync/).
+
+## Task Management and Progress
+
+Task layers provide standardized fields for tracking activities associated with geographic locations.
+
+These include statuses, assignments, quantities, notes, attention flags, and completion history.
+
+Projects can include selected Task layers in progress reporting.
+
+> **Screenshot Placeholder — Project Progress**
+>
+> Add `project-progress.png` here.
+>
+> Show Project Overview with overall completion, individual task-layer progress bars, and attention counts.
+
+Progress is based on completed eligible task records rather than numerical status order.
+
+See [Work Layers](/reference/work-layers/) and [Projects & Work Progress](/reference/projects-and-work-progress/).
+
+## Architecture Components
+
+| Component | Responsibility |
+|---|---|
+| Database | Stores authoritative geographic data |
+| Layer | Defines geographic records and attributes |
+| Record | Contains geometry, attributes, and identity |
+| Project | Organizes layers and independent settings |
+| Catalog | Manages databases, layers, and schemas |
+| Core Data | Local data persistence |
+| CloudKit | Supported synchronization |
+| MapKit | Geographic map presentation |
+
+## Design Principles
+
+**Local-First:** Geographic records remain accessible without continuous network connectivity.
+
+**Shared Data:** Multiple projects can reference the same authoritative records.
+
+**Independent Projects:** Project settings remain separate from source data.
+
+**Flexible Layers:** Standardized fields coexist with customizable attributes.
+
+**Lightweight Architecture:** Geographic data management without requiring a dedicated GIS server.
+
+## Related Documentation
+
+- [System Fields](/reference/system-fields/)
+- [Work Layers](/reference/work-layers/)
+- [Projects & Work Progress](/reference/projects-and-work-progress/)
+- [Data Management](/reference/data-management/)
+- [Offline Storage & Synchronization](/reference/offline-and-sync/)

@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+const labels: Record<string,string> = { 'themeSelect.accessibleLabel': 'Select theme', 'themeSelect.auto': 'Auto', 'themeSelect.light': 'Light', 'themeSelect.dark': 'Dark' };
+const t = Astro.locals.t ?? ((key: string) => labels[key] || key);
+---
+<MapState-theme-select data-choice="auto">
+  <label>
+    <span class="sr-only">{t('themeSelect.accessibleLabel')}</span>
+    <span class="theme-symbol" data-symbol="auto"><Icon name="monitor" size={17}/></span>
+    <span class="theme-symbol" data-symbol="light"><Icon name="sun" size={17}/></span>
+    <span class="theme-symbol" data-symbol="dark"><Icon name="moon" size={17}/></span>
+    <span class="theme-symbol" data-symbol="earth"><Icon name="leaf" size={17}/></span>
+    <select aria-label={t('themeSelect.accessibleLabel')} autocomplete="off">
+      <option value="auto" selected>{t('themeSelect.auto')}</option>
+      <option value="light">{t('themeSelect.light')}</option>
+      <option value="dark">{t('themeSelect.dark')}</option>
+      <option value="earth">Earth Mode</option>
+    </select>
+    <span class="caret"><Icon name="down" size={16}/></span>
+  </label>
+</MapState-theme-select>
+<script is:inline>window.StarlightThemeProvider?.updatePickers();</script>
+<style>
+  MapState-theme-select { display:block; }
+  label { display:flex; position:relative; align-items:center; color:var(--sl-color-text); }
+  select { width:9.2rem; min-height:2.75rem; padding:.6rem 1.5rem .6rem 1.7rem; border:0; border-radius:.35rem; appearance:none; background:transparent; color:inherit; cursor:pointer; font:inherit; font-size:.85rem; }
+  option { background:var(--sl-color-bg-nav); color:var(--sl-color-text); }
+  .theme-symbol { display:none; position:absolute; left:0; pointer-events:none; }
+  .caret { display:flex; position:absolute; right:.2rem; pointer-events:none; }
+  [data-choice='auto'] [data-symbol='auto'], [data-choice='light'] [data-symbol='light'], [data-choice='dark'] [data-symbol='dark'], [data-choice='earth'] [data-symbol='earth'] { display:flex; }
+</style>

@@ -1,0 +1,9 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import { url } from '../lib/urls';
+import { site } from '../../site.config.mjs';
+---
+<DefaultFooter><slot /></DefaultFooter>
+<div class="site-footer"><span>{site.name} documentation</span><span>{site.tagline}</span></div>
+
+<p><a href={url()}>← Product home</a> · <a href={url("support/")}>Product support</a></p>
