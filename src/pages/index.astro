@@ -23,7 +23,14 @@ import { url } from '../lib/urls';
 </Layout>
 
 <style>
-  .homepage-ipad-shot { margin:0; }
-  .homepage-ipad-shot img { display:block; width:100%; height:auto; border:1px solid var(--p-line); border-radius:16px; }
-  .homepage-ipad-shot figcaption { padding:.85rem .5rem; text-align:center; font-size:.8rem; color:var(--p-muted); }
+  .homepage-ipad-shot {
+    margin:0;
+    padding:clamp(.5rem, 1.5vw, 1.15rem);
+    background:var(--p-surface);
+    border:1px solid color-mix(in srgb, var(--p-accent) 25%, var(--p-line));
+    border-radius:24px;
+    box-shadow:0 24px 64px -24px rgb(0 0 0 / .24), inset 0 1px 0 color-mix(in srgb, var(--p-ink) 7%, transparent);
+  }
+  .homepage-ipad-shot img { display:block; width:100%; height:auto; border:1px solid var(--p-line); border-radius:14px; }
+  .homepage-ipad-shot figcaption { padding:1rem .5rem .25rem; text-align:center; font-size:.8rem; color:var(--p-muted); }
 </style>
