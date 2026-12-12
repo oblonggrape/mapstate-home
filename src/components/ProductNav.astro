@@ -1,4 +1,5 @@
 ---
+import { product } from '../../product.config.mjs';
 import { site } from '../../site.config.mjs';
 import ThemeSelect from './ThemeSelect.astro';
 import { url } from '../lib/urls';
@@ -8,6 +9,6 @@ const active = (path: string) => Astro.url.pathname === url(path);
 <header class="product-header"><nav class="product-nav" aria-label="Main navigation">
 <a class="product-brand" href={url()}><img src={url('images/app-icon.png')} alt="" width="36" height="36"/><span>{site.name}</span></a>
 <div class="product-links">{links.map(([label,path]) => <a href={url(path)} aria-current={active(path) ? 'page' : undefined}>{label}</a>)}</div>
-<div class="product-actions"><ThemeSelect/><a class="button small" href={url('download/')}>Download</a></div>
-<details class="mobile-navigation"><summary>Menu</summary><div>{links.map(([label,path]) => <a href={url(path)}>{label}</a>)}<a href={url('download/')}>Download</a></div></details>
+<div class="product-actions"><ThemeSelect/><a class="button small" href={product.betaUrl || url('download/')}>{product.betaUrl ? 'Join the beta' : 'Download'}</a></div>
+<details class="mobile-navigation"><summary>Menu</summary><div>{links.map(([label,path]) => <a href={url(path)}>{label}</a>)}<a href={product.betaUrl || url('download/')}>{product.betaUrl ? 'Join the beta' : 'Download'}</a></div></details>
 </nav></header>

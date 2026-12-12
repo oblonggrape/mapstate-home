@@ -1,6 +1,6 @@
 # Make the website public
 
-The starter includes a GitHub Actions workflow that builds and publishes to GitHub Pages. No website has been published yet. The easiest first launch is from a dedicated public website repository, separate from your app.
+This website has a dedicated Git repository, `oblonggrape/mapstate-home`, separate from the app. The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and publishes to GitHub Pages after you enable Pages and push the setup files. Live deployment status must be checked on GitHub.
 
 Before publishing a product release, complete the release details, macOS screenshots, support contact, and legal verification items in `PRODUCT-SITE.md`. The Privacy Policy and Terms pages are clearly labeled drafts until completed.
 
@@ -10,19 +10,17 @@ Follow `START-HERE.md`. Update the site name, check the walkthrough text against
 
 Anything in `src/content/docs/` and `public/` can appear on the live website. The `internal/` notes are excluded from the build and ignored by Git, apart from empty folder markers. If you later need shared internal documentation, use a separate private repository.
 
-## 2. Create the website repository with GitHub Desktop
+## 2. Commit the publishing setup with GitHub Desktop
 
-This folder is not a Git repository yet.
+The repository root is `/Users/db/Documents/GitHub/workstate-website/mapstate-home`.
 
-1. Install/open [GitHub Desktop](https://desktop.github.com/) and sign in.
-2. Choose **File → New Repository**.
-3. Use **MapState-website** as the name and **/Users/db/Documents/GitHub** as the local path. GitHub Desktop should use the existing `MapState-website` folder; confirm the resulting path before creating it.
-4. On the Changes screen, review the files. You should see source files, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, and `.github/workflows/deploy.yml`. You should not see `node_modules`, `dist`, or the contents of internal notes.
-5. Commit the website files. Use a summary such as **Add documentation starter**. If there are no changes because repository creation committed them already, continue.
-6. Confirm that your branch is named **main**, matching the included workflow. Rename it or update `branches: [main]` in the workflow if needed.
-7. Choose **Publish repository**. To use a public repository, uncheck **Keep this code private**. Publish this website folder, not the app repository.
+1. Open that repository in GitHub Desktop. The parent `workstate-website` folder is not the repository.
+2. Review the restored hidden setup files: `.github/workflows/deploy.yml`, `.gitignore`, `.nvmrc`, and `.env.example`.
+3. The cleanup removes previously committed `node_modules/`, `dist/`, and Finder metadata from Git tracking. Local dependencies and build output remain on disk; `.gitignore` prevents adding them again. Earlier commits still retain their original files.
+4. Review the TestFlight beta buttons and documentation link corrections.
+5. Commit the changes and push `main` to `oblonggrape/mapstate-home`.
 
-If you choose a different repository name, the workflow discovers it automatically.
+Creating or publishing a GitHub repository does not itself deploy an Astro website. Complete the Pages setup below.
 
 ## 3. Enable GitHub Pages
 

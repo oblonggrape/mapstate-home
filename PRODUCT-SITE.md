@@ -10,6 +10,7 @@ Documentation source files remain in src/content/docs at their original location
 
 ## Before a public release
 
+- The TestFlight beta URL is configured in `product.config.mjs` as `betaUrl`. Home, desktop/mobile navigation, and download page use it.
 - Add a verified Mac App Store URL, version, minimum macOS, hardware requirements, developer legal name, and support email in product.config.mjs.
 - Add real macOS images under public/images/product/macos and set their paths in product.config.mjs. Documentation screenshots remain untouched.
 - Verify all public capability descriptions against the release build. Catalog workflows are described as evolving rather than finished.

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+.sites-runtime/
+
+# Internal notes belong on your Mac or in a separate private repository.
+# They are outside the website build AND excluded from this public repo.
+internal/**
+!internal/**/
+!internal/**/.gitkeep

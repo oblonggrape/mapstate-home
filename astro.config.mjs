@@ -18,6 +18,7 @@ export default defineConfig({
       favicon: '/images/app-icon.png',
       customCss: ['./src/styles/custom.css', './src/styles/earth.css'],
       components: {
+        Header: './src/components/DocsHeader.astro',
         Footer: './src/components/Footer.astro',
         PageTitle: './src/components/PageTitle.astro',
         ThemeProvider: './src/components/ThemeProvider.astro',

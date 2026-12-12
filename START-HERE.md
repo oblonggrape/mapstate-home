@@ -9,7 +9,7 @@ This starter needs **Node.js 24**. If `node --version` is not available in your 
 Open Terminal and run:
 
 ```sh
-cd /Users/db/Documents/GitHub/MapState-website
+cd /Users/db/Documents/GitHub/workstate-website/mapstate-home
 npx pnpm@11.25.0 install
 npx pnpm@11.25.0 dev
 ```

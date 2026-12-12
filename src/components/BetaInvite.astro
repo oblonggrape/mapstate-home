@@ -1,0 +1,16 @@
+---
+import { product } from '../../product.config.mjs';
+---
+{product.betaUrl && <section class="beta-invite" aria-label="Join the MapState beta">
+  <div><h2>Help shape MapState.</h2><p>Teachers and curious explorers welcome. Try the beta, share it with a colleague, and tell us what you think.</p></div>
+  <a href={product.betaUrl}>Join the beta <span aria-hidden="true">↗</span></a>
+</section>}
+<style>
+  .beta-invite { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.5rem; margin:2rem auto; max-width:1160px; border:1px solid var(--p-line, var(--sl-color-gray-5)); border-radius:12px; background:var(--p-surface, var(--sl-color-bg-sidebar)); }
+  .beta-invite h2 { font-size:1.25rem; line-height:1.3; margin:0; }
+  .beta-invite p { max-width:40rem; font-size:.9rem; line-height:1.6; margin:.5rem 0 0; color:var(--p-muted, var(--sl-color-gray-2)); }
+  .beta-invite a { flex-shrink:0; display:inline-flex; gap:.75rem; align-items:center; border-radius:6px; padding:.7rem 1rem; background:var(--p-ink, var(--sl-color-text)); color:var(--p-bg, var(--sl-color-bg)); text-decoration:none; font-size:.9rem; font-weight:600; }
+  .beta-invite a:hover { text-decoration:underline; }
+  @media(max-width:600px) { .beta-invite { align-items:flex-start; flex-direction:column; } }
+  @media print { .beta-invite { display:none; } }
+</style>

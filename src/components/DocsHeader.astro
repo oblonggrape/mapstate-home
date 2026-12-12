@@ -1,0 +1,16 @@
+---
+import DefaultHeader from '@astrojs/starlight/components/Header.astro';
+import { product } from '../../product.config.mjs';
+---
+<div class="docs-header">
+  <div class="default-header"><DefaultHeader /></div>
+  {product.betaUrl && <a class="beta-link" href={product.betaUrl}>Join the beta <span aria-hidden="true">↗</span></a>}
+</div>
+<style>
+  .docs-header { display:flex; align-items:center; gap:.75rem; height:100%; }
+  .default-header { flex:1; min-width:0; height:100%; }
+  .beta-link { flex-shrink:0; padding:.45rem .75rem; border-radius:6px; background:var(--sl-color-text); color:var(--sl-color-bg); font-size:.8rem; font-weight:600; text-decoration:none; }
+  .beta-link:hover { text-decoration:underline; }
+  @media(max-width:400px) { .docs-header { gap:.4rem; } .beta-link { padding:.4rem .5rem; font-size:.75rem; } }
+  @media print { .beta-link { display:none; } }
+</style>
