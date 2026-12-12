@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/ProductLayout.astro';
+import { Image } from 'astro:assets';
+import ipadMap from '../assets/ipad-map-beta.png';
 import Shot from '../components/ProductScreenshot.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../../site.config.mjs';
@@ -8,8 +10,20 @@ import { url } from '../lib/urls';
 ---
 <Layout title="Expect Less. Get More." description={`${site.name} is an Apple-native geographic information system in development for macOS. Local-first data, organized layers, and focused GIS workflows.`}>
 <section class="product-hero"><p class="eyebrow">GEOGRAPHIC INFORMATION. A LIGHTER APPROACH.</p><h1>Expect Less.<br/><span>Get More.</span></h1><p class="hero-lead">Less overhead. Fewer steps between your data and your next decision.</p><p class="hero-detail">{site.name} is an Apple-native geographic information system in development for macOS. Bring geographic data, layers, maps, and record editing into a focused workspace.</p><div class="cta-row"><a class="button" href={product.betaUrl || product.appStoreUrl || url('download/')}>{product.betaUrl ? 'Join the TestFlight beta' : 'Download on the Mac App Store'} <span aria-hidden="true">↗</span></a><a class="text-link" href={url('features/')}>Explore the features →</a></div><p class="availability">TestFlight beta available · Mac App Store release details coming soon</p></section>
-<section class="wide-shot"><Shot title={`${site.name} for macOS — Map & Table workspace`} src={product.screenshots.workspace}/></section>
+<section class="wide-shot" aria-label="MapState beta on iPad">
+  <figure class="homepage-ipad-shot">
+    <Image src={ipadMap} alt="MapState beta on iPad showing parcel boundaries, work status markers, and a selected parcel outlined in yellow." widths={[480, 960, 1440, 2200]} sizes="(max-width: 1240px) 100vw, 1176px" format="webp" loading="eager" />
+    <figcaption>MapState beta on iPad · Parcel layers, work status, and record selection.</figcaption>
+  </figure>
+</section>
+{product.screenshots.workspace && <section class="wide-shot"><Shot title={`${site.name} for macOS — Map & Table workspace`} src={product.screenshots.workspace}/></section>}
 <section class="product-section"><div class="section-intro"><p class="eyebrow">BUILT AROUND THE WORK</p><h2>Your data.<br/>A clearer place to work.</h2><p>For utilities, contractors, GIS professionals, and small organizations that want to organize geographic information with less friction.</p></div><div class="product-grid">{[{icon:'layers',title:'Local-first foundations',text:'Keep project records in a local database. Work with your data on your Mac, with connectivity needed for online services.'},{icon:'compass',title:'A native point of view',text:'Built with SwiftUI and native macOS views, including map and table workflows designed for a Mac workspace.'},{icon:'edit',title:'Focus on the task',text:'Organize layers, find records, review attributes, and make field updates without leaving the project context.'}].map(f=><article class="feature-card"><Icon name={f.icon} size={28}/><h3>{f.title}</h3><p>{f.text}</p></article>)}</div></section>
 <section class="product-section split-section"><div><p class="eyebrow">FROM SOURCE DATA TO USEFUL WORK</p><h2>Bring it together.<br/>Keep it moving.</h2><p>Import geographic and tabular data, inspect it on a map, and work with the records behind it. Export current layer values when you need to share a result.</p><a class="text-link" href={url('features/')}>See the workflow →</a></div><div class="workflow-list"><p><b>01</b><span>Organize a project and its layers</span></p><p><b>02</b><span>Explore the map and filter the table</span></p><p><b>03</b><span>Edit records and export current values</span></p></div></section>
 <section class="product-section closing-panel"><p class="eyebrow">GET YOUR BEARINGS</p><h2>A little guidance.<br/>A lot of ground covered.</h2><p>Your existing guides, training walkthroughs, and reference pages are all here.</p><a class="button" href={url('docs/')}>Open the documentation →</a></section>
 </Layout>
+
+<style>
+  .homepage-ipad-shot { margin:0; }
+  .homepage-ipad-shot img { display:block; width:100%; height:auto; border:1px solid var(--p-line); border-radius:16px; }
+  .homepage-ipad-shot figcaption { padding:.85rem .5rem; text-align:center; font-size:.8rem; color:var(--p-muted); }
+</style>

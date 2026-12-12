@@ -14,12 +14,6 @@ Users can organize geographic information, manage tasks, and track progress with
 
 MapState separates geographic data from the projects that use it.
 
-> **Diagram Placeholder — MapState Architecture**
->
-> Add `architecture-overview.png` here.
->
-> Show databases containing geographic layers and records, with independent projects referencing those layers.
-
 Databases store authoritative geographic records. Projects reference those records while maintaining independent settings.
 
 This allows the same geographic information to be used across multiple projects without duplicating data.
@@ -43,12 +37,6 @@ Task layers additionally provide statuses, quantities, assignments, notes, and c
 
 Catalog provides a central interface for managing databases, layers, geographic records, and attribute schemas.
 
-> **Screenshot Placeholder — Catalog**
->
-> Add `catalog-overview.png` here.
->
-> Show the Catalog interface with databases, layers, and records visible.
-
 Catalog supports database creation, layer administration, custom schemas, import/export, and source-level configuration.
 
 ## Independent Projects
@@ -63,12 +51,6 @@ Each project can maintain independent:
 - Task participation and progress.
 
 ### Shared Geographic Data
-
-> **Diagram Placeholder — Shared Data**
->
-> Add `shared-data.png` here.
->
-> Show one authoritative parcel layer referenced by two separate projects.
 
 For example, the same parcel database could support a property inventory project and a parcel review checklist.
 
@@ -104,12 +86,6 @@ Task layers provide standardized fields for tracking activities associated with 
 These include statuses, assignments, quantities, notes, attention flags, and completion history.
 
 Projects can include selected Task layers in progress reporting.
-
-> **Screenshot Placeholder — Project Progress**
->
-> Add `project-progress.png` here.
->
-> Show Project Overview with overall completion, individual task-layer progress bars, and attention counts.
 
 Progress is based on completed eligible task records rather than numerical status order.
 

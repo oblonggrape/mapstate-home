@@ -12,7 +12,7 @@ Anything in `src/content/docs/` and `public/` can appear on the live website. Th
 
 ## 2. Commit the publishing setup with GitHub Desktop
 
-The repository root is `/Users/db/Documents/GitHub/workstate-website/mapstate-home`.
+The repository root is `path/to/mapstate-home`.
 
 1. Open that repository in GitHub Desktop. The parent `workstate-website` folder is not the repository.
 2. Review the restored hidden setup files: `.github/workflows/deploy.yml`, `.gitignore`, `.nvmrc`, and `.env.example`.

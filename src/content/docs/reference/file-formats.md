@@ -21,6 +21,6 @@ Verify the position of imported records before using them in the field. GeoJSON 
 
 An export reflects current fields and statuses. Hidden table columns are still included in layer exports. Edit history and observations are not a full part of the flattened export.
 
-## Not part of this starter workflow
+## Other formats
 
-GeoPackage, PDF export, attachments, and advanced workbook customization remain deferred in the companion prototype. Update this page when those capabilities change.
+GeoPackage, PDF export, attachments, and advanced workbook customization are not covered by this guide. Check the current beta before planning a workflow around these features.

@@ -29,6 +29,6 @@ No. Exports contain flattened current values and coordinates. They do not replac
 
 Record your app version, device, expected result, actual result, and the steps that reproduce it. Remove personal or client information from any screenshots. Send the report through the support channel your project owner provides.
 
-## How do I edit this website?
+## How do I share beta feedback?
 
-Follow [Make this site yours](../edit-this-site/). It explains text, images, icons, and new pages.
+Share feedback through TestFlight. Include the steps you tried, what you expected, and what happened. Remove personal or client information from screenshots before sharing.

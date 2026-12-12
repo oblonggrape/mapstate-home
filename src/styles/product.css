@@ -12,3 +12,5 @@
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 .footer-invite{padding:0 1.4rem}
+
+.feature-text-only{grid-template-columns:1fr}.feature-text-only>div{max-width:48rem}

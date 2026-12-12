@@ -1,4 +1,4 @@
-# MapState product website and documentation
+# MapState website and documentation
 
 **Product website guide: [PRODUCT-SITE.md](PRODUCT-SITE.md).** Product pages now occupy the site root; the original documentation is under `/docs/`. Release details and screenshot paths are editable in `product.config.mjs`.
 
@@ -66,4 +66,4 @@ BASE_PATH=/MapState-website pnpm preview
 
 The check verifies generated local links/assets, the search index, and that source-only directories are absent from the deployment output. `internal/` is outside the content loader and the public asset directory. Its notes are also ignored by Git; ignored files are not a replacement for a private repository if you need to share them.
 
-The starter does not add analytics, collect form submissions, or need a database. App instructions are starter copy based on the companion repository; review them when the app changes.
+The website is static and has no analytics integration, contact-submission form, or database. Guides describe workflows that may change during beta development. TestFlight availability is configured in `product.config.mjs`.
