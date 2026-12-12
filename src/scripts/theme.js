@@ -6,13 +6,13 @@
   }
   const storageKey = 'MapState-theme';
   const valid = new Set(['auto', 'light', 'dark', 'earth']);
-  const parse = (value) => valid.has(value) ? value : 'auto';
+  const parse = (value) => valid.has(value) ? value : 'earth';
   const system = window.matchMedia('(prefers-color-scheme: light)');
   const read = () => {
     try {
       // Migrate a visitor's existing Starlight preference on first use.
       return parse(localStorage.getItem(storageKey) ?? localStorage.getItem('starlight-theme'));
-    } catch { return 'auto'; }
+    } catch { return 'earth'; }
   };
   let preference = read();
   function sync() {

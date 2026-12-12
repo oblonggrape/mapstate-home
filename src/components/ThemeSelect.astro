@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 const labels: Record<string,string> = { 'themeSelect.accessibleLabel': 'Select theme', 'themeSelect.auto': 'Auto', 'themeSelect.light': 'Light', 'themeSelect.dark': 'Dark' };
 const t = Astro.locals.t ?? ((key: string) => labels[key] || key);
 ---
-<MapState-theme-select data-choice="auto">
+<MapState-theme-select data-choice="earth">
   <label>
     <span class="sr-only">{t('themeSelect.accessibleLabel')}</span>
     <span class="theme-symbol" data-symbol="auto"><Icon name="monitor" size={17}/></span>
@@ -11,10 +11,10 @@ const t = Astro.locals.t ?? ((key: string) => labels[key] || key);
     <span class="theme-symbol" data-symbol="dark"><Icon name="moon" size={17}/></span>
     <span class="theme-symbol" data-symbol="earth"><Icon name="leaf" size={17}/></span>
     <select aria-label={t('themeSelect.accessibleLabel')} autocomplete="off">
-      <option value="auto" selected>{t('themeSelect.auto')}</option>
+      <option value="auto">{t('themeSelect.auto')}</option>
       <option value="light">{t('themeSelect.light')}</option>
       <option value="dark">{t('themeSelect.dark')}</option>
-      <option value="earth">Earth Mode</option>
+      <option value="earth" selected>Earth Mode</option>
     </select>
     <span class="caret"><Icon name="down" size={16}/></span>
   </label>
