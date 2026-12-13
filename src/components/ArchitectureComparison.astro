@@ -1,86 +1,25 @@
 ---
-const equivalents = [
-  ['Maps & editing', 'Desktop or browser GIS client', 'Native MapState app'],
-  ['Record storage', 'Server-side database or data store', 'On-device SQLite database, managed by Core Data'],
-  ['Sync & sharing', 'GIS services and portal access controls', 'CloudKit through your personal iCloud account'],
-  ['Infrastructure', 'Server deployment and administration', 'Local editing on your device; Apple runs the cloud service'],
-];
+import { url } from '../lib/urls';
+const diagramUrl = url('images/mapstate-architecture.jpg');
 ---
-<section class="product-section architecture" aria-labelledby="architecture-heading">
-  <div class="section-intro">
-    <p class="eyebrow">FEWER PARTS TO MANAGE</p>
-    <h2 id="architecture-heading">Same everyday jobs.<br/>A simpler setup.</h2>
-    <p>Maps, records, and sharing still have their place. MapState brings the app and database onto your device, with iCloud available when you want to connect.</p>
-  </div>
+<section class="architecture" aria-labelledby="architecture-heading">
+  <h2 id="architecture-heading" class="sr-only">Everyday GIS with less infrastructure</h2>
   <figure>
-    <div class="architecture-pair">
-      <section class="architecture-panel" aria-labelledby="server-gis-heading">
-        <p class="diagram-label">SERVER-BASED GIS</p>
-        <h3 id="server-gis-heading">A centrally hosted setup</h3>
-        <div class="diagram-node"><strong>GIS app</strong><span>Maps and record editing</span></div>
-        <div class="diagram-connector" aria-hidden="true">↕</div>
-        <div class="diagram-boundary">
-          <p class="boundary-label">Hosted infrastructure</p>
-          <div class="diagram-node"><strong>Portal & GIS services</strong><span>Access, published layers, and data requests</span></div>
-          <div class="diagram-connector" aria-hidden="true">↕</div>
-          <div class="diagram-node"><strong>Database / data store</strong><span>Records on the server</span></div>
-        </div>
-        <p class="diagram-summary">Your organization or hosting provider operates the server stack.</p>
-      </section>
-      <section class="architecture-panel mapstate-panel" aria-labelledby="local-gis-heading">
-        <p class="diagram-label">MAPSTATE</p>
-        <h3 id="local-gis-heading">Your device does the work</h3>
-        <div class="diagram-boundary device-boundary">
-          <p class="boundary-label">On your own device</p>
-          <div class="diagram-node"><strong>MapState app</strong><span>Maps and record editing</span></div>
-          <div class="diagram-connector" aria-hidden="true">↕</div>
-          <div class="diagram-node"><strong>Your SQLite database</strong><span>Core Data saves your records locally</span></div>
-        </div>
-        <div class="diagram-connector optional-connector"><span aria-hidden="true">↕</span><span>Optional sync & sharing</span></div>
-        <div class="diagram-node cloud-node"><strong>Your personal iCloud account</strong><span>CloudKit connects your devices and the people you invite</span></div>
-        <p class="diagram-summary"><strong>Your data stays yours.</strong> Choose which projects to share and who can access them.</p>
-      </section>
-    </div>
-    <figcaption>Local record editing works offline. Online map backgrounds and iCloud updates need a connection.</figcaption>
+    <a class="diagram-link" href={diagramUrl} target="_blank" rel="noopener" aria-label="Open the MapState architecture diagram at full size in a new tab">
+      <img src={diagramUrl} width="1280" height="853" loading="lazy" decoding="async" alt="Server-based GIS and MapState architecture compared: a hosted server stack alongside an app and SQLite database on your own device, with optional personal iCloud sync and sharing." aria-describedby="architecture-description"/>
+    </a>
+    <figcaption><span>Your data. Your device. Your choice to share.</span><a href={diagramUrl} target="_blank" rel="noopener">View full-size diagram<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
   </figure>
-  <div class="equivalents-scroll" role="region" aria-label="Architecture equivalents" tabindex="0">
-    <table>
-      <caption>Where each responsibility lives</caption>
-      <thead><tr><th scope="col">Responsibility</th><th scope="col">Server-based GIS</th><th scope="col">MapState</th></tr></thead>
-      <tbody>{equivalents.map(([role, server, local]) => <tr><th scope="row">{role}</th><td>{server}</td><td>{local}</td></tr>)}</tbody>
-    </table>
-  </div>
-  <p class="comparison-note">Simplified architecture comparison. Server-based example follows the roles in an <a href="https://architecture.arcgis.com/en/framework/architecture-practices/decision-guides/single-or-multi-machine-base-deployment.html">ArcGIS Enterprise deployment</a>; components may share one machine. Desktop and hosted GIS products vary. These roles do not imply identical features or enterprise capabilities.</p>
+  <p id="architecture-description" class="sr-only">In the server-based example, a GIS client connects over a network to hosted portal and GIS services, which access a server database. With MapState, the native app and its Core Data-managed SQLite database are together on your device. You can edit saved records offline. Optional CloudKit sync uses your personal iCloud account to connect your devices and invited people. You choose what to share and who can access it. No GIS server is required for you to deploy or maintain. Online map backgrounds and iCloud updates require a connection.</p>
 </section>
 
 <style>
-  .architecture { border-top:1px solid var(--p-line); }
-  .architecture-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
-  .architecture-panel { padding:clamp(1rem,3vw,2rem); border:1px solid var(--p-line); border-radius:16px; background:var(--p-surface); }
-  .mapstate-panel { border:2px solid var(--p-accent); }
-  .diagram-label { font-size:.875rem; letter-spacing:.08em; font-weight:650; margin-bottom:.75rem; }
-  .architecture-panel h3 { font-size:1.5rem; margin-bottom:1.5rem; }
-  .diagram-node { text-align:center; padding:1rem; border:1px solid var(--p-muted); border-radius:10px; }
-  .diagram-node strong,.diagram-node span { display:block; }
-  .diagram-node strong { font-size:1.05rem; line-height:1.4; }
-  .diagram-node span { color:var(--p-muted); font-size:1rem; line-height:1.5; margin-top:.35rem; }
-  .diagram-connector { display:flex; justify-content:center; align-items:center; min-height:2rem; font-size:1.25rem; }
-  .diagram-boundary { border:1px dashed var(--p-muted); border-radius:12px; padding:1rem; }
-  .device-boundary { border:2px solid var(--p-accent); }
-  .boundary-label { font-size:.875rem; margin-bottom:.75rem; font-weight:600; }
-  .optional-connector { gap:.6rem; padding:.6rem 0; }
-  .optional-connector span:last-child { font-size:.875rem; }
-  .diagram-summary { font-size:1rem; margin-top:1.25rem; }
-  .diagram-summary strong { color:var(--p-ink); }
-  figcaption,.comparison-note { color:var(--p-muted); font-size:.875rem; line-height:1.6; margin-top:1.25rem; }
-  .equivalents-scroll { margin-top:2.5rem; overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; text-align:left; font-size:1rem; }
-  caption { text-align:left; font-size:1.25rem; font-weight:600; margin-bottom:1rem; }
-  th,td { padding:1rem .75rem; border-bottom:1px solid var(--p-line); vertical-align:top; }
-  thead th { font-weight:650; }
-  tbody th { font-weight:600; }
-  td { color:var(--p-muted); }
-  th:first-child { padding-left:0; }
-  [data-appearance=earth] .mapstate-panel,[data-appearance=earth] .device-boundary { border-color:#fff; }
-  @media(max-width:800px) { .architecture-pair { grid-template-columns:1fr; } th,td { padding:.75rem .5rem; } }
+  .architecture { max-width:1280px; margin:0 auto; padding:2rem 2rem 4rem; }
+  figure { margin:0; }
+  .diagram-link { display:block; border-radius:18px; overflow:hidden; background:#064c8b; box-shadow:0 16px 48px -24px rgb(0 0 0 / .4); }
+  .diagram-link img { display:block; width:100%; height:auto; }
+  .diagram-link:focus-visible { outline-offset:6px; }
+  figcaption { display:flex; justify-content:space-between; gap:.75rem 1.5rem; flex-wrap:wrap; margin-top:1rem; color:var(--p-muted); font-size:.875rem; }
+  figcaption a { font-weight:600; }
+  @media(max-width:800px) { .architecture { padding:1rem 1rem 3rem; } .diagram-link { border-radius:12px; } }
 </style>
