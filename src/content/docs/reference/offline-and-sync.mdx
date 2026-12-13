@@ -12,9 +12,9 @@ This approach supports field operations in areas with limited or unreliable conn
 
 ## Local-First Architecture
 
-MapState uses Apple's Core Data framework for local persistence.
+MapState uses Apple's Core Data framework to store geographic records, attributes, and associated metadata in a SQLite database on your device. Your data remains yours, and saved records are available without a continuous internet connection.
 
-Geographic records, attributes, and associated metadata are stored locally, allowing users to access supported datasets without a continuous internet connection.
+CloudKit sync uses your personal iCloud account. You choose which projects to share and who can access them; sharing uses CloudKit permissions rather than sending the SQLite database file. Layer exports let you take current data into other tools.
 
 Local operations include:
 

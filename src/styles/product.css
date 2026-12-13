@@ -14,3 +14,9 @@
 .footer-invite{padding:0 1.4rem}
 
 .feature-text-only{grid-template-columns:1fr}.feature-text-only>div{max-width:48rem}
+
+/* Emphasize data ownership without adding another repeated section. */
+.ownership-card{border-inline-start:4px solid var(--p-accent)}
+.ownership-card h3{color:var(--p-accent)}
+[data-appearance=earth] .ownership-card{border-inline-start-color:#fff}
+[data-appearance=earth] .ownership-card h3{color:#fff}
