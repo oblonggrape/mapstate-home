@@ -9,14 +9,14 @@ const requirements = [
   ['Supported hardware', product.supportedHardware],
 ].filter(([, value]) => value);
 ---
-<Layout title="Join the beta" description={`Try the ${site.name} beta through TestFlight and help shape its development.`}>
+<Layout title="Join the beta" description={`Get ${site.name} through TestFlight to organize geographic data, update records, and track fieldwork.`}>
   <section class="page-intro">
     <img class="download-icon" src={url('images/app-icon.png')} alt="" width="88" height="88"/>
     <p class="eyebrow">TESTFLIGHT BETA</p>
     <h1>Try MapState.</h1>
-    <p>Join the {site.name} beta through TestFlight. Teachers and new testers are welcome. Try a practice project and share what you learn.</p>
+    <p>Get {site.name} through TestFlight. Bring your maps, records, and fieldwork together, starting with your first project.</p>
     {product.betaUrl && <a class="button" href={product.betaUrl}>Join the TestFlight beta ↗</a>}
-    <p class="detail-note">TestFlight shows the current build, compatible devices, and testing availability. Beta software is still in development; keep a separate copy of important data before testing.</p>
+    <p class="detail-note">TestFlight lists compatible devices and build availability. Keep a separate copy of important source data when using the beta.</p>
     {product.appStoreUrl && <a class="button" href={product.appStoreUrl}>Download on the Mac App Store ↗</a>}
   </section>
   <section class="product-section requirements">
