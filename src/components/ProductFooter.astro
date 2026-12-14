@@ -1,7 +1,8 @@
 ---
 import { site } from '../../site.config.mjs';
+import StudioBranding from './StudioBranding.astro';
 import BetaInvite from './BetaInvite.astro';
 import { url } from '../lib/urls';
 ---
 <div class="footer-invite"><BetaInvite /></div>
-<footer class="product-footer"><div><a class="product-brand" href={url()}>{site.name}</a><p>Your data. Your device. Your choice to share.</p></div><nav aria-label="Footer navigation"><a href={url('docs/')}>Documentation</a><a href={url('support/')}>Support</a><a href={url('privacy/')}>Privacy Policy</a><a href={url('terms/')}>Terms of Use</a></nav><small>© {new Date().getFullYear()} {site.name}</small></footer>
+<footer class="product-footer"><div><a class="product-brand" href={url()}>{site.name}</a><p>Your data. Your device. Your choice to share.</p></div><nav aria-label="Footer navigation"><a href={url('docs/')}>Documentation</a><a href={url('support/')}>Support</a><a href={url('privacy/')}>Privacy Policy</a><a href={url('terms/')}>Terms of Use</a></nav><small>© {new Date().getFullYear()} {site.name}</small><StudioBranding /></footer>
