@@ -1,94 +1,22 @@
 ---
-import Icon from './Icon.astro';
 import { url } from '../lib/urls';
-const diagramUrl = url('images/mapstate-architecture.jpg');
+const diagramUrl = url('images/mapstate-device-green.png');
 ---
-<section class="architecture" aria-labelledby="architecture-heading">
-  <h2 id="architecture-heading" class="sr-only">Everyday GIS with less infrastructure</h2>
-  <div class="mobile-diagram">
-    <header class="mobile-heading"><p>MAPSTATE</p><h2>Everyday GIS.<br/>Less infrastructure.</h2></header>
-    <section class="mobile-panel local-panel" aria-labelledby="mobile-local-heading">
-      <h3 id="mobile-local-heading">MapState</h3>
-      <p class="panel-intro">Your app and your data, together on your device.</p>
-      <div class="device-frame">
-        <p class="boundary-label"><Icon name="monitor" size={22}/> Your device</p>
-        <div class="mobile-node"><Icon name="compass" size={28}/><div><strong>Native MapState app</strong><span>Maps and record editing</span></div></div>
-        <div class="connection" aria-hidden="true">↕</div>
-        <div class="mobile-node"><svg width="28" height="32" viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="14" cy="6" rx="11" ry="4"/><path d="M3 6v19c0 6 22 6 22 0V6M3 15c0 6 22 6 22 0"/></svg><div><strong>Your SQLite database</strong><span>Managed by Core Data</span></div></div>
-      </div>
-      <p class="offline-note"><Icon name="check" size={21}/> Edit saved records offline</p>
-      <div class="optional-path"><span aria-hidden="true">↕</span><span>Optional sync & sharing</span></div>
-      <div class="mobile-node cloud-node"><Icon name="cloud" size={30}/><div><strong>Personal iCloud</strong><span>CloudKit connects your devices and invited people.</span></div></div>
-      <p class="ownership-note">Your data stays yours.<br/>You choose what to share and who can access it.</p>
-      <p class="panel-takeaway">No GIS server to deploy or maintain.</p>
-    </section>
-    <section class="mobile-panel server-panel" aria-labelledby="mobile-server-heading">
-      <h3 id="mobile-server-heading">Server-based GIS</h3>
-      <p class="panel-intro">A centrally hosted setup with a separate server stack.</p>
-      <div class="mobile-node"><Icon name="monitor" size={28}/><div><strong>GIS client</strong><span>Maps and record editing</span></div></div>
-      <div class="network-path"><span aria-hidden="true">↕</span><span>Network</span><span aria-hidden="true">↕</span></div>
-      <div class="hosted-frame">
-        <p class="boundary-label">Hosted infrastructure</p>
-        <div class="mobile-node"><Icon name="layers" size={28}/><div><strong>Portal & GIS services</strong><span>Access, published layers, and data requests</span></div></div>
-        <div class="connection" aria-hidden="true">↕</div>
-        <div class="mobile-node"><Icon name="layers" size={28}/><div><strong>Server database</strong><span>Records stored on the server</span></div></div>
-      </div>
-      <p class="server-takeaway">Your organization or provider handles hosting, updates, and administration.</p>
-    </section>
-    <p class="mobile-footnote">Simplified comparison. Online maps and iCloud updates need a connection.</p>
-  </div>
+<section class="architecture" aria-label="How MapState stores and shares your data">
   <figure>
-    <a class="diagram-link" href={diagramUrl} target="_blank" rel="noopener" aria-label="Open the MapState architecture diagram at full size in a new tab">
-      <img src={diagramUrl} width="1280" height="853" loading="lazy" decoding="async" alt="Server-based GIS and MapState architecture compared: a hosted server stack alongside an app and SQLite database on your own device, with optional personal iCloud sync and sharing." aria-describedby="architecture-description"/>
+    <a class="diagram-link" href={diagramUrl} target="_blank" rel="noopener" aria-label="Open the MapState data diagram at full size in a new tab">
+      <img src={diagramUrl} width="1122" height="1402" loading="lazy" decoding="async" alt="Your device does the work: the MapState app edits maps and records, and Core Data saves records locally in your SQLite database. Optional CloudKit sync and sharing connects your devices and invited people through your personal iCloud account. You choose which projects to share and who can access them."/>
     </a>
-    <figcaption><a href={diagramUrl} target="_blank" rel="noopener">View full-size diagram<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+    <figcaption>Online maps and iCloud updates need a connection. <a href={diagramUrl} target="_blank" rel="noopener">View full-size diagram<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
   </figure>
-  <p id="architecture-description" class="sr-only">In the server-based example, a GIS client connects over a network to hosted portal and GIS services, which access a server database. With MapState, the native app and its Core Data-managed SQLite database are together on your device. You can edit saved records offline. Optional CloudKit sync uses your personal iCloud account to connect your devices and invited people. You choose what to share and who can access it. No GIS server is required for you to deploy or maintain. Online map backgrounds and iCloud updates require a connection.</p>
 </section>
-
 <style>
-  .architecture { max-width:1280px; margin:0 auto; padding:2rem 2rem 4rem; }
+  .architecture { max-width:760px; margin:0 auto; padding:0 2rem 4rem; }
   figure { margin:0; }
-  .diagram-link { display:block; border-radius:18px; overflow:hidden; background:#064c8b; box-shadow:0 16px 48px -24px rgb(0 0 0 / .4); }
+  .diagram-link { display:block; border-radius:20px; overflow:hidden; background:#0878ca; }
   .diagram-link img { display:block; width:100%; height:auto; }
   .diagram-link:focus-visible { outline-offset:6px; }
-  figcaption { display:flex; justify-content:space-between; gap:.75rem 1.5rem; flex-wrap:wrap; margin-top:1rem; color:var(--p-muted); font-size:.875rem; }
-  figcaption a { font-weight:600; }
-  .mobile-diagram { display:none; }
-  @media(max-width:800px) {
-    .architecture { padding:0 1.4rem 2.5rem; }
-    .diagram-link { display:none; }
-    .mobile-diagram { display:block; }
-    .mobile-heading { margin-bottom:1.5rem; }
-    .mobile-heading p { font-size:.875rem; font-weight:650; letter-spacing:.16em; margin-bottom:.75rem; }
-    .mobile-heading h2 { font-size:clamp(1.9rem,7vw,2.75rem); }
-    .mobile-panel { padding:1.25rem; border:1px solid var(--p-muted); border-radius:18px; background:var(--p-surface); }
-    .local-panel { border:2px solid var(--p-accent); }
-    .server-panel { margin-top:1.25rem; }
-    .mobile-panel h3 { font-size:1.6rem; }
-    .panel-intro { margin:.75rem 0 1.25rem; font-size:1rem; line-height:1.5; }
-    .device-frame { border:2px solid var(--p-muted); border-radius:12px; padding:.875rem; }
-    .boundary-label { display:flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:600; margin-bottom:.875rem; }
-    .mobile-node { display:flex; align-items:center; gap:.75rem; border:1px solid var(--p-muted); border-radius:9px; padding:.875rem; }
-    .mobile-node svg { flex-shrink:0; }
-    .mobile-node strong,.mobile-node span { display:block; font-size:1rem; line-height:1.45; }
-    .mobile-node span { margin-top:.25rem; color:var(--p-muted); }
-    .connection { text-align:center; font-size:1.5rem; line-height:1.4; }
-    .offline-note { display:flex; align-items:center; justify-content:center; gap:.4rem; font-size:1rem; margin-top:1rem; }
-    .offline-note svg { flex-shrink:0; }
-    .optional-path { display:flex; align-items:center; justify-content:center; gap:.5rem; padding:1rem 0; color:var(--p-accent); font-size:1rem; font-weight:600; }
-    .optional-path>span:first-child { font-size:1.5rem; }
-    .cloud-node { border-radius:18px; }
-    .ownership-note { font-size:1rem; margin:1.25rem 0; }
-    .panel-takeaway { border-top:2px solid var(--p-accent); padding-top:1rem; font-size:1.15rem; font-weight:650; line-height:1.4; color:var(--p-ink); }
-    .network-path { display:flex; flex-direction:column; align-items:center; font-size:1rem; padding:.35rem 0; }
-    .network-path>span:nth-child(2) { padding:.1rem .875rem; border:1px solid var(--p-muted); border-radius:20px; }
-    .hosted-frame { border:1px dashed var(--p-muted); border-radius:12px; padding:.875rem; }
-    .server-takeaway { margin-top:1rem; font-size:1rem; }
-    .mobile-footnote { margin-top:1rem; font-size:.875rem; }
-    figcaption { margin-top:.75rem; }
-  }
-  :global([data-appearance=earth]) .local-panel { border-color:#ffd23f; }
-  :global([data-appearance=earth]) .optional-path { color:#ffd23f; }
-  :global([data-appearance=earth]) .panel-takeaway { border-color:#ffd23f; }
+  figcaption { margin-top:1rem; color:var(--p-muted); font-size:.875rem; line-height:1.6; text-align:center; }
+  figcaption a { font-weight:600; white-space:nowrap; }
+  @media(max-width:800px) { .architecture { padding:0 1.4rem 2.5rem; } }
 </style>
