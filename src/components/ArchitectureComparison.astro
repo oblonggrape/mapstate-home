@@ -1,22 +1,63 @@
 ---
-import { url } from '../lib/urls';
-const diagramUrl = url('images/mapstate-device-green.png');
+import Icon from './Icon.astro';
 ---
-<section class="architecture" aria-label="How MapState stores and shares your data">
-  <figure>
-    <a class="diagram-link" href={diagramUrl} target="_blank" rel="noopener" aria-label="Open the MapState data diagram at full size in a new tab">
-      <img src={diagramUrl} width="1122" height="1402" loading="lazy" decoding="async" alt="Your device does the work: the MapState app edits maps and records, and Core Data saves records locally in your SQLite database. Optional CloudKit sync and sharing connects your devices and invited people through your personal iCloud account. You choose which projects to share and who can access them."/>
-    </a>
-    <figcaption>Online maps and iCloud updates need a connection. <a href={diagramUrl} target="_blank" rel="noopener">View full-size diagram<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
-  </figure>
+<section class="architecture" aria-labelledby="architecture-heading">
+  <header><p class="eyebrow">ON YOUR DEVICE</p><h2 id="architecture-heading">Your device does the work.</h2></header>
+  <div class="comparison">
+    <section class="panel local" aria-labelledby="local-heading">
+      <h3 id="local-heading">MapState</h3>
+      <p class="intro">Your app and your data, together.</p>
+      <div class="device-frame">
+        <p class="boundary"><Icon name="monitor" size={22}/> On your own device</p>
+        <div class="node"><Icon name="compass" size={34}/><div><strong>MapState app</strong><span>Maps and record editing</span></div></div>
+        <div class="connection" aria-hidden="true">↕</div>
+        <div class="node"><svg width="34" height="36" viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="14" cy="6" rx="11" ry="4"/><path d="M3 6v19c0 6 22 6 22 0V6M3 15c0 6 22 6 22 0"/></svg><div><strong>Your SQLite database</strong><span>Core Data saves your records locally</span></div></div>
+      </div>
+      <div class="optional"><span aria-hidden="true">↕</span> Optional sync & sharing</div>
+      <div class="node"><Icon name="cloud" size={34}/><div><strong>Your personal iCloud</strong><span>CloudKit connects your devices and the people you invite</span></div></div>
+      <p class="takeaway">Your data stays yours. Choose which projects to share and who can access them.</p>
+    </section>
+    <section class="panel server" aria-labelledby="server-heading">
+      <h3 id="server-heading">Server-based GIS</h3>
+      <p class="intro">A centrally hosted setup.</p>
+      <div class="node"><Icon name="monitor" size={34}/><div><strong>GIS client</strong><span>Maps and record editing</span></div></div>
+      <div class="network"><span aria-hidden="true">↕</span> Network connection <span aria-hidden="true">↕</span></div>
+      <div class="hosted-frame">
+        <p class="boundary">Hosted infrastructure</p>
+        <div class="node"><Icon name="layers" size={34}/><div><strong>Portal & GIS services</strong><span>Access, published layers, and data requests</span></div></div>
+        <div class="connection" aria-hidden="true">↕</div>
+        <div class="node"><Icon name="layers" size={34}/><div><strong>Server database</strong><span>Records stored on the server</span></div></div>
+      </div>
+      <p class="takeaway">Your organization or provider handles hosting, updates, and administration.</p>
+    </section>
+  </div>
+  <p class="footnote">Simplified comparison. Saved records can be edited offline; online maps and iCloud updates need a connection.</p>
 </section>
 <style>
-  .architecture { max-width:760px; margin:0 auto; padding:0 2rem 4rem; }
-  figure { margin:0; }
-  .diagram-link { display:block; border-radius:20px; overflow:hidden; background:#0878ca; }
-  .diagram-link img { display:block; width:100%; height:auto; }
-  .diagram-link:focus-visible { outline-offset:6px; }
-  figcaption { margin-top:1rem; color:var(--p-muted); font-size:.875rem; line-height:1.6; text-align:center; }
-  figcaption a { font-weight:600; white-space:nowrap; }
-  @media(max-width:800px) { .architecture { padding:0 1.4rem 2.5rem; } }
+  .architecture { max-width:1240px; margin:0 auto; padding:0 2rem 4rem; }
+  header { margin-bottom:2rem; }
+  header h2 { margin-top:.75rem; }
+  .comparison { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start; }
+  .panel { padding:clamp(1.25rem,2.5vw,2rem); border:2px solid color-mix(in srgb,var(--p-ink) 25%,var(--p-surface)); border-radius:26px; background:var(--p-surface); }
+  .local { border-color:var(--p-accent); }
+  .panel h3 { font-size:1.7rem; }
+  .intro { margin:.75rem 0 1.5rem; }
+  .device-frame,.hosted-frame { padding:1rem; border:3px solid var(--p-accent); border-radius:20px; }
+  .hosted-frame { border:2px dashed color-mix(in srgb,var(--p-ink) 40%,var(--p-surface)); }
+  .boundary { display:flex; align-items:center; gap:.5rem; margin-bottom:1rem; color:var(--p-ink); font-weight:650; }
+  .node { display:flex; align-items:center; gap:1rem; padding:1rem; border:2px solid color-mix(in srgb,var(--p-ink) 45%,var(--p-surface)); border-radius:15px; }
+  .node svg { flex-shrink:0; }
+  .local .node svg { color:var(--p-accent); }
+  .node strong,.node span { display:block; line-height:1.45; }
+  .node strong { font-size:1.15rem; }
+  .node span { margin-top:.3rem; color:var(--p-muted); font-size:.95rem; }
+  .connection { text-align:center; font-size:2rem; line-height:1.6; color:var(--p-accent); }
+  .optional { display:flex; align-items:center; justify-content:center; gap:.75rem; padding:.75rem 0; font-weight:650; }
+  .optional>span { font-size:2rem; }
+  .network { display:flex; flex-direction:column; align-items:center; padding:.75rem 0; color:var(--p-muted); }
+  .network>span { font-size:1.5rem; line-height:1.3; }
+  .takeaway { margin-top:1.5rem; font-weight:600; color:var(--p-ink); }
+  .footnote { margin-top:1.25rem; font-size:.875rem; }
+  @media(max-width:850px) { .comparison { grid-template-columns:1fr; } .architecture { padding:0 1.4rem 2.5rem; } }
+  @media(max-width:400px) { .panel { padding:1rem; } .device-frame,.hosted-frame { padding:.75rem; } .node { gap:.65rem; padding:.75rem; } .node strong { font-size:1rem; } }
 </style>
