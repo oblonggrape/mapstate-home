@@ -3,9 +3,9 @@ import BuiltInUSA from './BuiltInUSA.astro';
 import mark from '../assets/oblong-mark.svg?raw';
 ---
 <div class="studio-origin">
-  <a class="studio-return" href="https://oblonggrape.com/" aria-label="Back to Oblong Labs">
+  <a class="studio-credit" href="https://oblonggrape.com/" aria-label="Built by Oblong Labs">
     <span class="studio-mark" set:html={mark} />
-    <span class="studio-title"><span class="studio-label">Back to</span><span class="studio-wordmark">oblong labs</span></span>
+    <span class="studio-title"><span class="studio-label">Built by</span><span class="studio-wordmark">oblong labs</span></span>
   </a>
   <BuiltInUSA />
 </div>
@@ -19,18 +19,17 @@ import mark from '../assets/oblong-mark.svg?raw';
     color:var(--p-ink,var(--ink,var(--sl-color-text,#172018)));
     font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;
   }
-  .studio-return {
-    display:inline-flex;align-items:center;gap:10px;min-height:56px;
-    padding:8px 16px 8px 10px;border:1px solid currentColor;border-radius:10px;
-    color:inherit;text-decoration:none;transition:box-shadow 150ms ease;
+  .studio-credit {
+    display:inline-flex;align-items:center;gap:10px;min-height:44px;
+    padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+    color:inherit;text-decoration:none;
   }
-  .studio-return:hover {box-shadow:0 2px 0 currentColor;}
-  .studio-return:focus-visible {outline:3px solid currentColor;outline-offset:4px;}
+  .studio-credit:hover .studio-wordmark {text-decoration:underline;text-underline-offset:4px;}
+  .studio-credit:focus-visible {outline:3px solid currentColor;outline-offset:4px;}
   .studio-mark {display:block;width:36px;height:36px;flex-shrink:0;}
   .studio-mark :global(svg) {display:block;width:100%;height:100%;}
   .studio-title {display:grid;gap:2px;}
   .studio-label {font-size:12px;line-height:1.2;}
   .studio-wordmark {font-size:20px;font-weight:600;line-height:1.1;letter-spacing:-.055em;white-space:nowrap;}
-  @media(prefers-reduced-motion:reduce) {.studio-return {transition:none;}}
 </style>
 
