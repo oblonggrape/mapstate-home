@@ -1,12 +1,15 @@
 # MapState website and documentation
 
+Public website: [oblonggrape.com/mapstate/](https://oblonggrape.com/mapstate/).
+Documentation: [oblonggrape.com/mapstate/docs/](https://oblonggrape.com/mapstate/docs/).
+
 **Product website guide: [PRODUCT-SITE.md](PRODUCT-SITE.md).** Product pages now occupy the site root; the original documentation is under `/docs/`. Release details and screenshot paths are editable in `product.config.mjs`.
 
 An editable Astro + Starlight website with the existing app icon, local SVG section icons, responsive navigation, Auto/Light/Dark/Earth Mode appearances, built-in search, and a guided walkthrough with screenshots.
 
 Choose **Earth Mode** in the top-right theme selector (inside **Menu** on mobile). The browser remembers your choice. The palette guide is under **Reference → Earth Mode**; source details are in [EARTH-MODE.md](EARTH-MODE.md).
 
-**Start with [START-HERE.md](START-HERE.md).** It explains how to open, edit, and preview the site. **[PUBLISHING.md](PUBLISHING.md)** explains how to make it public using the included GitHub Pages workflow.
+**Start with [START-HERE.md](START-HERE.md).** It explains how to open, edit, and preview the site. **[PUBLISHING.md](PUBLISHING.md)** explains how to update the shared domain using the Oblong Labs deployment.
 
 ## Structure
 
@@ -56,12 +59,12 @@ pnpm check:site
 pnpm preview
 ```
 
-To simulate deployment under a GitHub repository path:
+To preview the permanent public base path:
 
 ```sh
-SITE_URL=https://example.github.io BASE_PATH=/MapState-website pnpm build
-BASE_PATH=/MapState-website pnpm check:site
-BASE_PATH=/MapState-website pnpm preview
+SITE_URL=https://oblonggrape.com BASE_PATH=/mapstate/ pnpm build
+BASE_PATH=/mapstate/ pnpm check:site
+BASE_PATH=/mapstate/ pnpm preview
 ```
 
 The check verifies generated local links/assets, the search index, and that source-only directories are absent from the deployment output. `internal/` is outside the content loader and the public asset directory. Its notes are also ignored by Git; ignored files are not a replacement for a private repository if you need to share them.
