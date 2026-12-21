@@ -1,5 +1,6 @@
 ---
 import BuiltInUSA from './BuiltInUSA.astro';
+import AdirondackOrigin from './AdirondackOrigin.astro';
 import mark from '../assets/oblong-mark.svg?raw';
 ---
 <div class="studio-origin">
@@ -7,9 +8,10 @@ import mark from '../assets/oblong-mark.svg?raw';
     <span class="studio-mark" set:html={mark} />
     <span class="studio-title"><span class="studio-label">Built by</span><span class="studio-wordmark">oblong labs</span></span>
   </a>
-  <BuiltInUSA />
+  <div class="origin-places"><BuiltInUSA /><AdirondackOrigin /></div>
 </div>
 <style>
+  .origin-places {display:inline-flex;align-items:center;gap:12px;font-size:16px;flex-wrap:nowrap;}
   .studio-origin {
     --origin-bg:var(--p-bg,var(--paper,var(--sl-color-bg,#ffffff)));
     --origin-accent:var(--p-accent,var(--green,var(--sl-color-text,#1976d2)));
