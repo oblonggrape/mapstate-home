@@ -1,0 +1,42 @@
+---
+import { url } from '../lib/urls';
+interface Props { src: string; poster: string; label: string; }
+const { src, poster, label } = Astro.props;
+---
+<!-- Silent looping clip. Plays only while on screen, and waits for a tap when reduced motion is on. -->
+<div class="app-video phone-frame" data-app-video>
+  <video src={url(src)} poster={url(poster)} width="604" height="1314" muted loop playsinline preload="none" aria-label={label}></video>
+  <button type="button" aria-label="Play video" hidden>
+    <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>
+    <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-app-video]').forEach((root) => {
+    const video = root.querySelector('video')!;
+    const button = root.querySelector('button')!;
+    let wanted = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false;
+    const sync = () => { if (wanted && visible) video.play().catch(() => {}); else video.pause(); };
+    const label = () => {
+      root.dataset.playing = String(!video.paused);
+      button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    };
+    video.muted = true;
+    button.hidden = false;
+    button.addEventListener('click', () => { wanted = video.paused; sync(); });
+    video.addEventListener('play', label);
+    video.addEventListener('pause', label);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: 0.25 }).observe(root);
+  });
+</script>
+
+<style>
+  .app-video { position:relative; }
+  video { display:block; width:100%; height:auto; }
+  button { position:absolute; right:-12px; bottom:-12px; width:44px; height:44px; display:grid; place-items:center; padding:0; border:1px solid rgb(255 255 255 / .3); border-radius:50%; background:#0b0f0e; color:#fff; cursor:pointer; }
+  button[hidden] { display:none; }
+  .icon-pause, [data-playing=true] .icon-play { display:none; }
+  [data-playing=true] .icon-pause { display:block; }
+</style>
